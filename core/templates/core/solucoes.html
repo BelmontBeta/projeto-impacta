@@ -1,67 +1,143 @@
 {% extends 'base.html' %}
 
 {% block title %}Soluções - ESG no Ramo Alimentício{% endblock %}
+
 {% block body_class %}pagina-home{% endblock %}
+
 {% block content %}
-<section class="section">
-    <div class="container">
-        <h1 class="section-title">Soluções do nosso projeto</h1>
 
-        <div class="cards cards-solucoes">
-            <article class="card card-desafio">
-                <i class="fa-solid fa-magnifying-glass icone-solucao" aria-hidden="true"></i>
-                <h3>Solução 1</h3>
-                <p>
-                    Diagnóstico rápido e simplificado da rotina do restaurante,
-                    que identifica o nível atual de sustentabilidade e gera um
-                    plano de ação com missões práticas e de baixo custo, ajudando
-                    o dono do negócio a evoluir sem consultorias caras ou termos
-                    técnicos.
-                </p>
-            </article>
+<style>
+    /* sublinhado no item ativo do menu */
+    .pagina-home .main-nav a[aria-current="page"] {
+        text-decoration: underline;
+        text-underline-offset: 6px;
+    }
+    .solucoes-novo { position: relative; overflow: hidden; padding: 24px 0 56px; }
+    .solucoes-area { position: relative; width: min(807px, 100%); margin: 0 auto; padding: 0 24px; }
+    .solucoes-mancha { position: absolute; top: 24px; right: 0; width: clamp(0px, calc((100% - 790px) / 2), 280px); height: auto; aspect-ratio: 180 / 290; pointer-events: none; }
+    .solucoes-topo { position: relative; width: fit-content; }
+    .solucoes-topo h1 { margin: 0 0 6px; font-size: 2.2rem; font-weight: 700; line-height: 1.5; }
+    .solucoes-topo h1 span { display: block; }
+    .solucoes-topo h1 em { color: #35695f; font-style: normal; }
+    .solucoes-riscos { position: absolute; top: 8px; right: -190px; width: 64px; height: 70px; }
+    .solucoes-chamada { max-width: 290px; margin: 0 0 34px; font-family: var(--fonte-texto); font-size: 0.95rem; line-height: 1.4; }
+    .solucoes-grade { display: grid; grid-template-columns: repeat(2, minmax(0, 330px)); justify-content: space-between; gap: 56px 40px; }
+    .solucao-card {
+        display: grid;
+        grid-template-columns: 64px 1fr;
+        align-items: center;
+        column-gap: 16px;
+        padding: 16px 14px;
+        border-radius: 16px;
+        background: #f9f8f4;
+        box-shadow: 0 3px 0 #7599e0, 0 0 6px rgb(0 0 0 / 12%);
+        font-family: var(--fonte-texto);
+        transition: transform 0.25s ease;
+    }
+    .solucao-card:hover { transform: translateY(-4px); }
+    .solucao-card-icone { display: grid; place-items: center; width: 64px; height: 64px; color: #2b4a22; font-size: 3rem; }
+    .solucao-card-icone svg { width: 100%; height: 100%; }
+    .solucao-card h2 { margin: 0 0 8px; font-family: var(--fonte-texto); font-size: 1rem; font-weight: 700; line-height: 1.3; }
+    .solucao-card p { margin: 0 0 14px; font-size: 0.75rem; line-height: 1.45; }
+    .solucao-card a { display: inline-block; margin-left: 12px; color: #35695f; font-size: 0.8rem; font-weight: 700; text-decoration: none; }
+    .solucao-card a:hover { text-decoration: underline; }
+    .solucoes-banner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        width: min(759px, 100% - 48px);
+        margin: 62px auto 0;
+        padding: 18px 40px;
+        border-radius: 34px;
+        background: #a8bd80;
+        font-family: var(--fonte-texto);
+    }
+    .solucoes-banner h2 { margin: 0 0 4px; font-family: var(--fonte-texto); font-size: 1.35rem; line-height: 1.35; }
+    .solucoes-banner p { max-width: 300px; margin: 0; font-size: 0.9rem; line-height: 1.4; }
+    .solucoes-banner a { padding: 6px 12px; border-radius: 7px; background: #35695f; color: #fff; font-size: 0.95rem; text-decoration: none; white-space: nowrap; }
+    .solucoes-banner a:hover { background: #28524a; }
 
-            <article class="card card-desafio">
-                <i class="fa-solid fa-chart-column icone-solucao" aria-hidden="true"></i>
-                <h3>Solução 2</h3>
-                <p>
-                    Registro do consumo de água, energia e do desperdício de
-                    alimentos, com metas visuais de economia que permitem ao
-                    gerente acompanhar os resultados da cozinha e treinar a
-                    equipe por meio de ações operacionais simples e de baixo
-                    custo.
-                </p>
-            </article>
+    @media (max-width: 900px) {
+        .solucoes-mancha { display: none; }
+        .solucoes-grade { justify-content: center; gap: 24px; }
+    }
+    @media (max-width: 700px) {
+        .solucoes-topo h1 { font-size: 1.7rem; }
+        .solucoes-riscos { display: none; }
+        .solucoes-grade { grid-template-columns: minmax(0, 420px); }
+        .solucao-card { grid-template-columns: 48px 1fr; column-gap: 12px; }
+        .solucao-card-icone { width: 48px; height: 48px; font-size: 2.2rem; }
+        .solucoes-banner { flex-direction: column; padding: 24px; text-align: center; }
+    }
+</style>
 
-            <article class="card card-desafio">
-                <i class="fa-solid fa-handshake icone-solucao" aria-hidden="true"></i>
-                <h3>Solução 3</h3>
-                <p>
-                    Mapa interativo que reúne produtores locais e entidades
-                    parceiras, apoiando o responsável pelas compras e pelo
-                    estoque a priorizar fornecedores do bairro e a destinar
-                    excedentes alimentares e resíduos de forma segura e legal,
-                    fortalecendo a economia local.
-                </p>
-            </article>
+<div class="solucoes-novo">
+    <svg class="solucoes-mancha" viewBox="0 0 180 290" aria-hidden="true">
+        <path fill="#a8bd80" d="M180 1C100 6 8 20 3 90c-4 50 14 82 40 90l137-40Z"/>
+        <path fill="#35695f" d="M180 118C110 130 14 128 11 200c-2 60 52 90 100 88 28-1 50-12 69-26Z"/>
+    </svg>
 
-            <article class="card card-desafio">
-                <i class="fa-solid fa-qrcode icone-solucao" aria-hidden="true"></i>
-                <h3>Solução 4</h3>
-                <p>
-                    QR Code dinâmico disponibilizado no cardápio ou nas mesas,
-                    que apresenta ao cliente a origem dos ingredientes, os
-                    fornecedores parceiros e as ações sustentáveis do
-                    restaurante, valorizando as boas práticas do negócio e
-                    fortalecendo a confiança do cliente.
-                </p>
-            </article>
+    <div class="solucoes-area">
+        <div class="solucoes-topo">
+            <h1>
+                <span>ESG que cabe na</span>
+                <span>rotina do seu</span>
+                <span><em>restaurante</em>.</span>
+            </h1>
+            <svg class="solucoes-riscos" viewBox="0 0 64 70" stroke="#35695f" stroke-width="4" stroke-linecap="round" aria-hidden="true">
+                <path d="M30 8 56 32M16 30 52 44M10 56 42 66"/>
+            </svg>
         </div>
 
-        <div class="solucoes-acao">
-            <a class="btn-acessar-solucoes" href="{% url 'guardiao:boas_vindas' %}">
-                Acessar soluções
-            </a>
+        <p class="solucoes-chamada">
+            Ferramentas simples para transformar boas práticas em ações,
+            resultados e valor para o seu negócio.
+        </p>
+
+        <div class="solucoes-grade">
+            <article class="solucao-card">
+                <span class="solucao-card-icone" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"><circle cx="27" cy="27" r="20"/><path d="m42 42 18 18"/></svg></span>
+                <div>
+                    <h2>Descubra onde sua operação pode melhorar</h2>
+                    <p>Diagnóstico rápido da sustentabilidade do restaurante, com identificação de melhorias e criação de um plano de ação prático e de baixo custo.</p>
+                    <a href="{% url 'guardiao:boas_vindas' %}">Fazer diagnóstico →</a>
+                </div>
+            </article>
+            <article class="solucao-card">
+                <span class="solucao-card-icone" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M3 60h58M7 60V47h7v13M19 60V41h7v19M31 60V35h7v25M43 60V28h7v32M7 36 52 6M42 5h11v11"/></svg></span>
+                <div>
+                    <h2>Transformar consumo em economia</h2>
+                    <p>Monitoramento do consumo de água, energia e desperdício de alimentos, com metas de economia para acompanhar resultados e orientar a equipe.</p>
+                    <a href="{% url 'gastos:painel' %}">Acompanhar metas →</a>
+                </div>
+            </article>
+            <article class="solucao-card">
+                <span class="solucao-card-icone" aria-hidden="true"><i class="fa-regular fa-handshake"></i></span>
+                <div>
+                    <h2>Conecte-se com quem está perto</h2>
+                    <p>Mapa interativo de fornecedores locais e parceiros, facilitando compras, doações de alimentos excedentes e o fortalecimento da economia local.</p>
+                    <a href="{% url 'empresas:mapa_esg' %}">Explorar rede →</a>
+                </div>
+            </article>
+            <article class="solucao-card">
+                <span class="solucao-card-icone" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="5"><path d="M5 5h20v20H5zM39 5h20v20H39zM5 39h20v20H5z"/><path d="M13 15h4M47 15h4M13 49h4M32 5v12M32 25v14M5 32h12M25 32h4M39 32h8M53 32h6M39 40v8h10M59 40v10M32 47v12M42 57h17" stroke-linecap="square"/></svg></span>
+                <div>
+                    <h2>Mostre o que seu restaurante faz</h2>
+                    <p>QR Code no cardápio que apresenta a origem dos ingredientes, os fornecedores e as práticas sustentáveis do restaurante, aumentando a confiança dos clientes.</p>
+                    <a href="{% url 'guardiao:editar_passaporte' %}">Saiba mais →</a>
+                </div>
+            </article>
         </div>
     </div>
-</section>
+
+    <aside class="solucoes-banner">
+        <div>
+            <h2>Seu restaurante já faz<br>mais do que você imagina!</h2>
+            <p>Descubra seu impacto e comece a evoluir com a gente.</p>
+        </div>
+        <a href="{% url 'guardiao:boas_vindas' %}">Começar agora →</a>
+    </aside>
+</div>
+
 {% endblock %}
