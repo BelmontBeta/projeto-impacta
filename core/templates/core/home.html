@@ -4,44 +4,9 @@
     Início - ESG no Ramo Alimentício
 {% endblock %}
 
-{% block content %}
+{% block body_class %}pagina-home{% endblock %}
 
-<style>
-    .card-esg {
-        display: grid;
-        grid-template-columns: 56px 1fr;
-        grid-template-areas:
-            "titulo titulo"
-            "icone  texto";
-        align-items: center;
-        column-gap: 20px;
-        row-gap: 10px;
-        min-height: 118px;
-        padding: 18px 24px;
-    }
-    .card-esg-texto { display: contents; }
-    .card-esg-titulo {
-        grid-area: titulo;
-        margin: 0;
-        color: #fff;
-        font-family: var(--fonte-texto);
-        font-size: 0.85rem;
-        font-weight: 400;
-        letter-spacing: 0.03em;
-        text-transform: uppercase;
-    }
-    .card-esg-icone { grid-area: icone; width: 56px; height: 56px; }
-    .card-esg-icone i {
-        font-size: 2.8rem;
-        color: transparent;
-        -webkit-text-stroke: 1.6px #fff;
-    }
-    .card-esg p {
-        grid-area: texto;
-        font-size: 0.95rem;
-        line-height: 1.45;
-    }
-</style>
+{% block content %}
 
 <section class="hero">
     <div class="container hero-layout">
@@ -62,15 +27,23 @@
         </div>
 
         <div class="hero-categorias" aria-label="Pilares ESG">
-            <div class="categoria-esg">
+            <span class="circulo circulo-1" aria-hidden="true"></span>
+            <span class="circulo circulo-2" aria-hidden="true"></span>
+            <span class="circulo circulo-3" aria-hidden="true"></span>
+            <span class="circulo circulo-4" aria-hidden="true"></span>
+
+            <div class="categoria-esg categoria-ambiental">
+                <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M43 5C22 7 9 17 10 31c0 4 2 7 4 8 17 3 31-10 29-34Z"/><path d="M5 45c7-11 15-19 27-28M18 30l-1-9M18 30h10M26 23v-8M26 23h9"/></svg>
                 <span>Ambiental</span>
             </div>
 
-            <div class="categoria-esg">
+            <div class="categoria-esg categoria-social">
+                <svg viewBox="0 0 72 48" fill="currentColor" aria-hidden="true"><circle cx="15" cy="14" r="8"/><circle cx="57" cy="14" r="8"/><path d="M1 39c0-20 28-20 28 0ZM43 39c0-20 28-20 28 0Z"/><circle cx="36" cy="19" r="9"/><path d="M19 46c0-24 34-24 34 0Z"/></svg>
                 <span>Social</span>
             </div>
 
-            <div class="categoria-esg">
+            <div class="categoria-esg categoria-governanca">
+                <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 4 7 10v13c0 10 7 17 17 21 10-4 17-11 17-21V10Z"/><path d="m16 23 6 6 11-12"/></svg>
                 <span>Governança</span>
             </div>
         </div>
@@ -88,7 +61,7 @@
         <div class="cards-esg">
             <article class="card-esg card-esg-ambiental">
                 <span class="card-esg-icone" aria-hidden="true">
-                    <i class="fa-solid fa-leaf"></i>
+                    <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M43 5C22 7 9 17 10 31c0 4 2 7 4 8 17 3 31-10 29-34Z"/><path d="M5 45c7-11 15-19 27-28M18 30l-1-9M18 30h10M26 23v-8M26 23h9"/></svg>
                 </span>
                 <div class="card-esg-texto">
                     <h3 class="card-esg-titulo">Ambiental</h3>
@@ -101,7 +74,7 @@
 
             <article class="card-esg card-esg-social">
                 <span class="card-esg-icone" aria-hidden="true">
-                    <i class="fa-solid fa-users"></i>
+                    <svg viewBox="0 0 72 48" fill="currentColor" aria-hidden="true"><circle cx="15" cy="14" r="8"/><circle cx="57" cy="14" r="8"/><path d="M1 39c0-20 28-20 28 0ZM43 39c0-20 28-20 28 0Z"/><circle cx="36" cy="19" r="9"/><path d="M19 46c0-24 34-24 34 0Z"/></svg>
                 </span>
                 <div class="card-esg-texto">
                     <h3 class="card-esg-titulo">Social</h3>
@@ -114,7 +87,7 @@
 
             <article class="card-esg card-esg-governanca">
                 <span class="card-esg-icone" aria-hidden="true">
-                    <i class="fa-solid fa-building-columns"></i>
+                    <svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path d="M32 3 3 17v6h58v-6ZM9 26h8v4H9zm13 0h8v4h-8zm12 0h8v4h-8zm13 0h8v4h-8zM10 31h6v22h-6zm13 0h6v22h-6zm12 0h6v22h-6zm13 0h6v22h-6zM7 54h50v4H7zM3 59h58v3H3z"/></svg>
                 </span>
                 <div class="card-esg-texto">
                     <h3 class="card-esg-titulo">Governança</h3>

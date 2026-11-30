@@ -184,78 +184,6 @@ main {
     background: currentColor;
 }
 
-/* Hero */
-
-.hero {
-    padding: 72px 0;
-    color: var(--branco);
-    background: linear-gradient(
-        110deg,
-        #497ecc 0%,
-        #477dcc 48%,
-        #3f9148 100%
-    );
-}
-
-.hero-layout {
-    display: grid;
-    grid-template-columns: minmax(0, 1.4fr) minmax(220px, 0.8fr);
-    align-items: center;
-    gap: 48px;
-}
-
-.hero-conteudo {
-    min-width: 0;
-}
-
-.hero-etiqueta {
-    display: inline-block;
-    margin-bottom: 12px;
-    padding: 4px 18px;
-    border: 1px solid rgb(255 255 255 / 35%);
-    border-radius: 20px;
-    background: rgb(255 255 255 / 24%);
-    color: var(--branco);
-    font-size: 0.9rem;
-}
-
-.hero h1 {
-    max-width: 570px;
-    margin: 0 0 16px;
-    font-size: clamp(2.2rem, 4vw, 3rem);
-    font-weight: 500;
-}
-
-.hero p {
-    max-width: 620px;
-    margin: 0 0 24px;
-    font-size: 0.95rem;
-    line-height: 1.6;
-}
-
-.hero-categorias {
-    display: grid;
-    gap: 12px;
-}
-
-.categoria-esg {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 12px 14px;
-    border: 1px solid rgb(255 255 255 / 45%);
-    border-radius: 8px;
-    background: rgb(255 255 255 / 28%);
-    color: var(--branco);
-    font-family: var(--fonte-texto);
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
-}
-
-.categoria-esg:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 10px 20px rgb(11 61 110 / 12%);
-}
-
 /* Botões */
 
 .botao,
@@ -278,16 +206,6 @@ main {
 .botao-formulario:hover {
     background: var(--azul-escuro);
     transform: translateY(-1px);
-}
-
-.hero .botao {
-    padding: 11px 18px;
-    background: var(--branco);
-    color: #222;
-}
-
-.hero .botao:hover {
-    background: #edf2f7;
 }
 
 /* Seções gerais */
@@ -318,168 +236,347 @@ main {
     text-align: center;
 }
 
-/* Seção "O que é ESG?" */
+/* ===== Página inicial ===== */
 
-.section-esg {
+.pagina-home {
+    font-family: var(--fonte-titulos);
+}
+
+/* Cabeçalho */
+
+.pagina-home .site-header {
+    border-bottom: 0;
+}
+
+.pagina-home .header-content {
+    width: min(1120px, calc(100% - 76px));
+    min-height: 90px;
+}
+
+.pagina-home .logo {
+    width: 76px;
+    height: 52px;
+    overflow: hidden;
+}
+
+.pagina-home .logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.35);
+}
+
+.pagina-home .main-nav a {
+    font-family: var(--fonte-titulos);
+}
+
+@media (min-width: 901px) {
+    .pagina-home .main-nav {
+        gap: clamp(8px, 2.6vw, 36px);
+    }
+}
+
+.pagina-home .main-nav .nav-acessar {
+    padding: 2px 14px;
+    border-color: #35695f;
+    background: #35695f;
+    color: var(--branco);
+}
+
+.pagina-home .nav-acessar::after {
+    content: " →";
+}
+
+/* Topo */
+
+.hero {
     position: relative;
-    padding: 28px 0 46px;
-    background: var(--branco);
+    overflow: hidden;
+    min-height: 380px;
 }
 
-.section-esg::after {
-    position: absolute;
-    right: 0;
-    bottom: 0;
-    left: 0;
-    height: 12px;
-    background: linear-gradient(
-        to bottom,
-        rgb(63 145 72 / 0%),
-        rgb(63 145 72 / 25%) 55%,
-        var(--verde) 100%
-    );
-    content: "";
+.hero-layout {
+    width: min(1120px, 100%);
+    margin-inline: auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 340px;
+    align-items: start;
+    gap: 24px;
 }
 
-.section-esg .section-title {
-    margin-bottom: 14px;
-    font-size: 1.55rem;
+.hero-conteudo {
+    padding: 52px 0 0 74px;
+}
+
+.hero-etiqueta {
+    display: inline-block;
+    padding: 3px 28px;
+    border-radius: 20px;
+    background: #8fade0;
+    color: var(--branco);
+    font-family: var(--fonte-texto);
+    font-size: 1.05rem;
+}
+
+.hero h1 {
+    max-width: 380px;
+    margin: 24px 0 6px 10px;
+    font-size: 2.25rem;
+    font-weight: 400;
+    line-height: 1.45;
+}
+
+.hero p {
+    max-width: 450px;
+    margin: 0 0 20px;
+    font-size: 0.85rem;
+    line-height: 1.55;
+}
+
+.hero .botao {
+    padding: 13px 23px;
+    background: #eeede8;
+    color: #222;
+    font-family: var(--fonte-texto);
+    font-size: 0.9rem;
+    font-weight: 400;
+}
+
+.hero .botao:hover {
+    background: #e2e0d9;
+}
+
+.hero-categorias {
+    position: relative;
+    height: 380px;
+    font-family: var(--fonte-texto);
+    font-size: 0.85rem;
     text-transform: uppercase;
 }
 
-.section-esg .section-intro {
-    margin-bottom: 34px;
+.circulo {
+    position: absolute;
+    border-radius: 50%;
 }
 
-/* Cartões dos pilares ESG */
+.circulo-1 { top: 0; left: 73px; width: 226px; height: 198px; background: rgb(92 155 60 / 75%); }
+.circulo-2 { top: 47px; left: 184px; width: 210px; height: 200px; background: rgb(92 170 100 / 50%); }
+.circulo-3 { top: 97px; left: 34px; width: 236px; height: 232px; background: rgb(92 170 100 / 48%); }
+.circulo-4 { top: 150px; left: 146px; width: 222px; height: 202px; background: rgb(45 50 205 / 82%); }
+
+.categoria-esg {
+    position: absolute;
+    left: 14px;
+    width: 246px;
+    height: 51px;
+    display: flex;
+    align-items: center;
+}
+
+.categoria-esg::before {
+    position: absolute;
+    inset: 0 0 0 52px;
+    border-radius: 7px;
+    background: rgb(255 255 255 / 68%);
+    content: "";
+}
+
+.categoria-esg svg {
+    position: relative;
+    width: 44px;
+    height: 40px;
+    margin-right: 22px;
+    color: #111;
+}
+
+.categoria-esg span {
+    position: relative;
+}
+
+.categoria-ambiental { top: 108px; }
+.categoria-social { top: 196px; }
+.categoria-social svg { width: 70px; height: 46px; margin: 0 14px 0 -8px; color: #2b4a22; }
+.categoria-governanca { top: 274px; }
+.categoria-governanca svg { height: 34px; margin-right: 16px; color: #2b4a22; }
+
+/* Seção "O que é ESG?" */
+
+.section-esg {
+    padding: 56px 0 40px;
+}
+
+.section-esg .section-title {
+    margin-bottom: 4px;
+    font-size: 2.1rem;
+}
+
+.section-esg .section-intro {
+    margin-bottom: 44px;
+    font-family: var(--fonte-texto);
+    font-size: 0.85rem;
+}
 
 .cards-esg {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: center;
-    gap: 16px 54px;
-    max-width: 850px;
-    margin: 0 auto;
+    grid-template-columns: minmax(0, 310px) minmax(0, 341px);
+    justify-content: center;
+    gap: 30px 136px;
 }
 
 .card-esg {
     display: grid;
-    grid-template-columns: 56px 1fr;
+    grid-template-columns: 60px 1fr;
     grid-template-areas:
         "titulo titulo"
         "icone texto";
+    align-content: start;
     align-items: center;
-    column-gap: 20px;
-    row-gap: 10px;
-    min-height: 118px;
-    padding: 18px 24px;
+    column-gap: 14px;
+    min-height: 109px;
+    padding: 6px 16px 14px;
+    border-radius: 12px;
     color: var(--branco);
+    font-family: var(--fonte-texto);
 }
 
-.card-esg-ambiental {
-    background: var(--verde);
-}
-
+.card-esg-ambiental { background: #96c299; }
 .card-esg-social,
-.card-esg-governanca {
-    background: var(--azul);
-}
+.card-esg-governanca { background: #98b6e2; }
 
 .card-esg-governanca {
     grid-column: 1 / -1;
-    width: min(50%, 405px);
     justify-self: center;
+    width: min(341px, 100%);
 }
 
-.card-esg-texto {
-    display: contents;
-}
+.card-esg-texto { display: contents; }
 
 .card-esg-titulo {
     grid-area: titulo;
-    margin: 0;
-    color: var(--branco);
+    margin: 0 0 6px 76px;
     font-family: var(--fonte-texto);
-    font-size: 0.85rem;
+    font-size: 0.82rem;
     font-weight: 400;
-    letter-spacing: 0.03em;
     text-transform: uppercase;
 }
 
-.card-esg-icone {
-    display: grid;
-    grid-area: icone;
-    width: 56px;
-    height: 56px;
-    place-items: center;
-    color: var(--branco);
-}
-
-.card-esg-icone i {
-    font-size: 2.8rem;
-    color: transparent;
-    -webkit-text-stroke: 1.6px var(--branco);
-}
+.card-esg-icone { grid-area: icone; }
+.card-esg-icone svg { display: block; width: 100%; height: 56px; }
 
 .card-esg p {
     grid-area: texto;
     margin: 0;
-    color: var(--branco);
-    font-family: var(--fonte-texto);
-    font-size: 0.95rem;
+    font-size: 0.85rem;
     line-height: 1.45;
+    text-align: center;
 }
 
 /* Seção "Por que estudar ESG?" */
 
 .section-desafios-home {
-    padding: 40px 0 52px;
-    background: var(--branco);
+    padding: 66px 0 110px;
 }
 
 .section-desafios-home .section-title {
-    margin-bottom: 12px;
-    font-size: clamp(1.4rem, 3vw, 1.65rem);
+    margin-bottom: 4px;
+    font-size: clamp(1.4rem, 3.4vw, 2.1rem);
 }
 
 .section-desafios-home .section-intro {
-    max-width: 650px;
-    margin-bottom: 28px;
+    max-width: 720px;
+    margin-bottom: 122px;
+    font-family: var(--fonte-titulos);
+    font-size: 1rem;
+    line-height: 1.65;
 }
-
-/* Lista de destaques */
 
 .section-desafios-home .lista-destaques {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px 106px;
-    max-width: 760px;
-    margin: 0 auto;
+    grid-template-columns: repeat(2, minmax(0, 294px));
+    justify-content: center;
+    gap: 14px 156px;
+    margin: 0;
     padding: 0;
     list-style: none;
 }
 
 .section-desafios-home .lista-destaques li {
     display: flex;
-    min-height: 32px;
+    min-height: 44px;
     align-items: center;
     justify-content: center;
-    padding: 5px 12px;
-    border: 0;
-    border-radius: 6px;
-    background: linear-gradient(100deg, #9bc99c 0%, #91bdc9 100%);
-    box-shadow: 0 2px 3px rgb(0 0 0 / 28%);
-    color: #222;
+    padding: 4px 40px;
+    border-radius: 7px;
+    background: linear-gradient(90deg, #96c299 55%, #98b6e2 100%);
+    box-shadow: 0 3px 3px rgb(0 0 0 / 35%);
     font-family: var(--fonte-texto);
-    font-size: 0.82rem;
-    line-height: 1.25;
+    font-size: 1rem;
+    line-height: 1.3;
     text-align: center;
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
-.section-desafios-home .lista-destaques li:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 10px 20px rgb(11 61 110 / 12%);
+/* Página inicial em telas menores */
+
+@media (max-width: 900px) {
+    .hero-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-conteudo {
+        padding: 32px 20px 0;
+    }
+
+    .hero h1 {
+        margin-left: 0;
+    }
+
+    .hero-categorias {
+        width: 340px;
+        justify-self: center;
+    }
+
+    .cards-esg {
+        gap: 20px 24px;
+        padding-inline: 4px;
+    }
+
+    .section-desafios-home .section-intro {
+        margin-bottom: 40px;
+    }
+
+    .section-desafios-home .lista-destaques {
+        gap: 14px 24px;
+    }
+}
+
+@media (max-width: 768px) {
+    .pagina-home .header-content {
+        width: calc(100% - 32px);
+        min-height: 72px;
+    }
+
+    .cards-esg {
+        grid-template-columns: minmax(0, 360px);
+    }
+
+    .card-esg-governanca {
+        grid-column: auto;
+        width: 100%;
+    }
+}
+
+@media (max-width: 600px) {
+    .hero h1 {
+        font-size: 1.8rem;
+    }
+
+    .section-desafios-home {
+        padding: 40px 0 56px;
+    }
+
+    .section-desafios-home .lista-destaques {
+        grid-template-columns: minmax(0, 360px);
+    }
 }
 
 /* Cards gerais */
@@ -1376,18 +1473,6 @@ main {
         padding-inline: 8px;
     }
 
-    .hero-layout {
-        gap: 32px;
-    }
-
-    .cards-esg {
-        gap: 16px 28px;
-    }
-
-    .section-desafios-home .lista-destaques {
-        gap: 10px 48px;
-    }
-
     .pagina-sobre .grade-equipe {
         gap: 28px;
         max-width: 760px;
@@ -1431,15 +1516,6 @@ main {
         margin: 6px auto;
     }
 
-    .hero {
-        padding: 52px 0;
-    }
-
-    .hero-layout {
-        grid-template-columns: 1fr;
-        gap: 28px;
-    }
-
     .cards,
     .cards-solucoes,
     .etapas,
@@ -1456,22 +1532,6 @@ main {
     .cards-solucoes .card {
         min-height: 0;
         padding: 24px 20px;
-    }
-
-    .cards-esg {
-        grid-template-columns: 1fr;
-        gap: 14px;
-        max-width: 480px;
-    }
-
-    .card-esg-governanca {
-        grid-column: auto;
-        width: 100%;
-    }
-
-    .section-desafios-home .lista-destaques {
-        gap: 10px 24px;
-        max-width: 540px;
     }
 
     .section {
@@ -1545,39 +1605,6 @@ main {
 /* Celulares estreitos */
 
 @media (max-width: 520px) {
-    .section-esg .section-title,
-    .section-desafios-home .section-title {
-        font-size: 1.3rem;
-    }
-
-    .cards-esg {
-        max-width: 360px;
-    }
-
-    .card-esg {
-        gap: 12px;
-        padding: 14px;
-    }
-
-    .card-esg-icone {
-        flex-basis: 34px;
-        width: 34px;
-    }
-
-    .card-esg-icone i {
-        font-size: 1.7rem;
-    }
-
-    .card-esg p {
-        font-size: 0.78rem;
-    }
-
-    .section-desafios-home .lista-destaques {
-        grid-template-columns: 1fr;
-        gap: 10px;
-        max-width: 360px;
-    }
-
     .cards-solucoes {
         gap: 16px;
     }
@@ -2010,4 +2037,19 @@ main {
     .cards-solucoes-titulo {
         margin-bottom: 28px;
     }
+}
+
+/* Efeito ao passar o mouse */
+.section-desafios-home .lista-destaques li,
+.categoria-esg {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.section-desafios-home .lista-destaques li:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 20px rgb(11 61 110 / 12%);
+}
+
+.categoria-esg:hover {
+    transform: translateY(-4px);
 }

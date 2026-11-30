@@ -18,7 +18,7 @@
 
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
-<body>
+<body class="{% block body_class %}{% endblock %}">
 
     <header class="site-header">
         <div class="container header-content">
