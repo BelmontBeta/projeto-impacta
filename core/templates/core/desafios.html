@@ -2,130 +2,157 @@
 
 {% block title %}Desafios - ESG no Ramo Alimentício{% endblock %}
 
+{% block body_class %}pagina-home{% endblock %}
+
 {% block content %}
 
 <style>
-    .pagina-desafios .cartao-desafio {
+    /* sublinhado no item ativo do menu */
+    .pagina-home .main-nav a[aria-current="page"] {
+        text-decoration: underline;
+        text-underline-offset: 6px;
+    }
+    .desafios-novo { position: relative; overflow: hidden; padding: 24px 0 56px; }
+    .desafios-area { position: relative; width: min(807px, 100%); margin: 0 auto; padding: 0 24px; }
+    .desafios-mancha { position: absolute; top: 24px; right: 0; width: clamp(0px, calc((100% - 790px) / 2), 300px); height: auto; aspect-ratio: 220 / 345; pointer-events: none; }
+    .desafios-topo { position: relative; width: fit-content; }
+    .desafios-topo h1 { margin: 0 0 32px; font-size: 2.2rem; font-weight: 700; line-height: 1.5; }
+    .desafios-topo h1 span { display: block; }
+    .desafios-topo h1 em { color: #35695f; font-style: normal; }
+    .desafios-riscos { position: absolute; top: -8px; right: -104px; width: 64px; height: 70px; }
+    .desafios-chamada { max-width: 290px; margin: 0 0 30px; font-family: var(--fonte-texto); font-size: 0.9rem; line-height: 1.35; }
+    .desafios-grade { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 357px)); gap: 32px 45px; }
+    .desafio-card {
         display: grid;
-        grid-template-columns: 76px 1fr;
+        grid-template-columns: 68px 1fr;
         align-items: center;
-        column-gap: 14px;
+        column-gap: 20px;
+        min-height: 152px;
+        padding: 14px 12px 14px 20px;
+        border-radius: 16px;
+        background: #f9f8f4;
+        box-shadow: 0 3px 0 #7599e0, 0 0 6px rgb(0 0 0 / 12%);
+        font-family: var(--fonte-texto);
+        transition: transform 0.25s ease;
     }
-    .pagina-desafios .desafio-icone {
-        display: grid;
-        place-items: center;
-        width: 76px;
-        height: 76px;
-        color: #1d4a28;
+    .desafio-card:hover { transform: translateY(-4px); }
+    .desafio-card-icone { width: 68px; height: 68px; color: #2b4a22; }
+    .desafio-card-icone svg { width: 100%; height: 100%; }
+    .desafio-card h2 { margin: 0 0 14px; font-family: var(--fonte-texto); font-size: 0.95rem; font-weight: 700; }
+    .desafio-card p { margin: 0; font-size: 0.875rem; line-height: 1.4; }
+    .desafios-banner {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        width: min(759px, 100% - 48px);
+        min-height: 126px;
+        margin: 62px auto 0;
+        padding: 18px 24px;
+        border-radius: 34px;
+        background: #a8bd80;
+        color: #fff;
     }
-    .pagina-desafios .desafio-icone svg { width: 100%; height: 100%; }
-    .pagina-desafios .desafio-texto { min-width: 0; }
-    .pagina-desafios .cartao-desafio h2 { margin-bottom: 14px; }
+    .desafios-banner > svg { flex-shrink: 0; width: 48px; height: 48px; }
+    .desafios-banner p { flex: 1; margin: 0; font-family: var(--fonte-texto); font-size: 1.15rem; line-height: 1.5; }
+    .desafios-banner a {
+        padding: 6px 12px;
+        border-radius: 7px;
+        background: #35695f;
+        color: #fff;
+        font-family: var(--fonte-texto);
+        font-size: 0.9rem;
+        text-decoration: none;
+        white-space: nowrap;
+    }
+    .desafios-banner a:hover { background: #28524a; }
 
-    @media (max-width: 520px) {
-        .pagina-desafios .cartao-desafio { grid-template-columns: 44px 1fr; column-gap: 12px; }
-        .pagina-desafios .desafio-icone { width: 44px; height: 44px; }
-        .pagina-desafios .cartao-desafio h2 { margin-bottom: 7px; }
+    @media (max-width: 1000px) {
+        .desafios-mancha { display: none; }
+        .desafios-grade { justify-content: center; gap: 24px; }
+    }
+    @media (max-width: 700px) {
+        .desafios-topo h1 { font-size: 1.7rem; }
+        .desafios-riscos { display: none; }
+        .desafios-grade { grid-template-columns: minmax(0, 420px); }
+        .desafio-card { grid-template-columns: 48px 1fr; column-gap: 14px; }
+        .desafio-card-icone { width: 48px; height: 48px; }
+        .desafios-banner { flex-direction: column; text-align: center; margin-top: 40px; }
     }
 </style>
 
-<main class="pagina-desafios">
+<div class="desafios-novo">
+    <svg class="desafios-mancha" viewBox="0 0 220 345" aria-hidden="true">
+        <path fill="#a8bd80" fill-opacity=".55" d="M220 2C130 6 40 14 34 82c-5 62 45 132 108 130 34 0 56-14 78-30Z"/>
+        <path fill="#9dba6b" fill-opacity=".75" d="M220 84C148 92 8 168 1 262c-4 52 30 82 70 82 56-2 100-24 149-58Z"/>
+    </svg>
 
-    <section class="desafios-secao desafios-principais">
-        <div class="container">
-            <h1 class="desafios-titulo">
-                Desafios do ramo alimentício
+    <div class="desafios-area">
+        <div class="desafios-topo">
+            <h1>
+                <span>Onde sua operação</span>
+                <span>pode <em>perder eficiência?</em></span>
             </h1>
-
-            <p class="desafios-introducao">
-                O setor alimentício enfrenta desafios relacionados aos três pilares do ESG.
-                Conhecer esses problemas é uma etapa importante para pensar em melhorias futuras.
-            </p>
-
-            <div class="grade-desafios">
-                <article class="cartao-desafio">
-                    <span class="desafio-icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7.5c-1.6-1.3-5.3-1.6-6.8 1.6S5 16.2 7.1 19.2c1.3 1.8 2.8 1.6 4.9.6 2.1 1 3.6 1.2 4.9-.6 2.1-3 2.6-7.4.6-10.6S13.6 6.2 12 7.500z"/><path d="M12 7.500c0-2.2 1-3.8 2.6-4.5"/></svg></span>
-                    <div class="desafio-texto">
-                        <h2>Desperdício de alimentos</h2>
-                        <p>
-                            Os alimentos podem ser perdidos durante a produção, transporte,
-                            armazenamento, preparação ou consumo.
-                        </p>
-                    </div>
-                </article>
-
-                <article class="cartao-desafio">
-                    <span class="desafio-icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13"/><path d="M10 11v6M12 11v6M14 11v6"/></svg></span>
-                    <div class="desafio-texto">
-                        <h2>Resíduos e embalagens</h2>
-                        <p>
-                            O uso de embalagens e o descarte inadequado podem aumentar
-                            a produção de resíduos.
-                        </p>
-                    </div>
-                </article>
-
-                <article class="cartao-desafio">
-                    <span class="desafio-icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3.6 4.6 6 7.6 6 11a6 6 0 0 1-12 0c0-3.4 2.4-6.4 6-11z"/></svg></span>
-                    <div class="desafio-texto">
-                        <h2>Água e energia</h2>
-                        <p>
-                            A produção, conservação e preparação de alimentos exigem
-                            recursos naturais e energia.
-                        </p>
-                    </div>
-                </article>
-
-                <article class="cartao-desafio">
-                    <span class="desafio-icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="7.5" r="3"/><circle cx="5.5" cy="9.5" r="2.4"/><circle cx="18.5" cy="9.5" r="2.4"/><path d="M6.5 20c0-3.6 2.4-6 5.5-6s5.5 2.4 5.5 6z"/><path d="M1 18.500c0-2.6 1.7-4.6 4.2-4.9-.9 1.1-1.4 2.7-1.5 4.900z"/><path d="M23 18.500c0-2.6-1.7-4.6-4.2-4.9.9 1.1 1.4 2.7 1.5 4.900z"/></svg></span>
-                    <div class="desafio-texto">
-                        <h2>Condições de trabalho</h2>
-                        <p>
-                            O pilar social envolve segurança, inclusão, valorização e
-                            condições adequadas de trabalho.
-                        </p>
-                    </div>
-                </article>
-
-                <article class="cartao-desafio">
-                    <span class="desafio-icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v10l-8 4-8-4V7z"/><path d="M4 7l8 4 8-4"/><path d="M12 11v10"/><path d="M8 5l8 4v3"/></svg></span>
-                    <div class="desafio-texto">
-                        <h2>Fornecedores</h2>
-                        <p>
-                            A escolha dos fornecedores influencia os impactos sociais e
-                            ambientais da cadeia produtiva.
-                        </p>
-                    </div>
-                </article>
-
-                <article class="cartao-desafio">
-                    <span class="desafio-icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span>
-                    <div class="desafio-texto">
-                        <h2>Transparência</h2>
-                        <p>
-                            A governança exige responsabilidade, ética e clareza nas
-                            informações e decisões da organização.
-                        </p>
-                    </div>
-                </article>
-            </div>
+            <svg class="desafios-riscos" viewBox="0 0 64 70" stroke="#35695f" stroke-width="4" stroke-linecap="round" aria-hidden="true">
+                <path d="M4 38 26 8M16 52 46 28M24 66 60 48"/>
+            </svg>
         </div>
-    </section>
 
-    <section class="desafios-secao desafios-relacao">
-        <div class="container">
-            <h2 class="desafios-titulo">
-                Relação entre os desafios e o ESG
-            </h2>
+        <p class="desafios-chamada">
+            Pequenas decisões do dia a dia podem gerar desperdícios,
+            custos e impactos maiores do que parecem.
+        </p>
 
-            <p class="desafios-texto-relacao">
-                Os desafios ambientais, sociais e de governança estão relacionados.
-                Uma organização do setor alimentício precisa analisar seus resíduos,
-                funcionários, fornecedores e processos de decisão.
-            </p>
+        <div class="desafios-grade">
+            <article class="desafio-card">
+                <span class="desafio-card-icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7.5c-1.6-1.3-5.3-1.6-6.8 1.6S5 16.2 7.1 19.2c1.3 1.8 2.8 1.6 4.9.6 2.1 1 3.6 1.2 4.9-.6 2.1-3 2.6-7.4.6-10.6S13.6 6.2 12 7.500z"/><path d="M12 7.500c0-2.2 1-3.8 2.6-4.5"/></svg></span>
+                <div>
+                    <h2>Desperdício de alimentos</h2>
+                    <p>Os alimentos podem ser perdidos durante a produção, transporte, armazenamento, preparação ou consumo.</p>
+                </div>
+            </article>
+            <article class="desafio-card">
+                <span class="desafio-card-icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13"/><path d="M10 11v6M12 11v6M14 11v6"/></svg></span>
+                <div>
+                    <h2>Resíduos e embalagens</h2>
+                    <p>O uso de embalagens e o descarte inadequado podem aumentar a produção de resíduos.</p>
+                </div>
+            </article>
+            <article class="desafio-card">
+                <span class="desafio-card-icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3.6 4.6 6 7.6 6 11a6 6 0 0 1-12 0c0-3.4 2.4-6.4 6-11z"/></svg></span>
+                <div>
+                    <h2>Água e energia</h2>
+                    <p>A produção, conservação e preparação de alimentos exigem recursos naturais e energia.</p>
+                </div>
+            </article>
+            <article class="desafio-card">
+                <span class="desafio-card-icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="7.5" r="3"/><circle cx="5.5" cy="9.5" r="2.4"/><circle cx="18.5" cy="9.5" r="2.4"/><path d="M6.5 20c0-3.6 2.4-6 5.5-6s5.5 2.4 5.5 6z"/><path d="M1 18.500c0-2.6 1.7-4.6 4.2-4.9-.9 1.1-1.4 2.7-1.5 4.900z"/><path d="M23 18.500c0-2.6-1.7-4.6-4.2-4.9.9 1.1 1.4 2.7 1.5 4.900z"/></svg></span>
+                <div>
+                    <h2>Condições de trabalho</h2>
+                    <p>O pilar social envolve segurança, inclusão, valorização e condições adequadas de trabalho.</p>
+                </div>
+            </article>
+            <article class="desafio-card">
+                <span class="desafio-card-icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v10l-8 4-8-4V7z"/><path d="M4 7l8 4 8-4"/><path d="M12 11v10"/><path d="M8 5l8 4v3"/></svg></span>
+                <div>
+                    <h2>Fornecedores</h2>
+                    <p>A escolha dos fornecedores influencia os impactos sociais e ambientais da cadeia produtiva.</p>
+                </div>
+            </article>
+            <article class="desafio-card">
+                <span class="desafio-card-icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span>
+                <div>
+                    <h2>Transparência</h2>
+                    <p>A governança exige responsabilidade, ética e clareza nas informações e decisões da organização.</p>
+                </div>
+            </article>
         </div>
-    </section>
+    </div>
 
-</main>
+    <aside class="desafios-banner">
+        <svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M43 5C22 7 9 17 10 31c0 4 2 7 4 8 17 3 31-10 29-34Z"/><path d="M5 45c7-11 15-19 27-28M18 30l-1-9M18 30h10M26 23v-8M26 23h9"/></svg>
+        <p>Entenda os desafios, descubra oportunidades<br>e transforme sua operação</p>
+        <a href="{% url 'solucoes' %}">Conheça as soluções →</a>
+    </aside>
+</div>
 
 {% endblock %}
