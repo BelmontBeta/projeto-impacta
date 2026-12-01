@@ -2,75 +2,9 @@
 
 {% block title %}Soluções - ESG no Ramo Alimentício{% endblock %}
 
-{% block body_class %}pagina-home{% endblock %}
+{% block body_class %}pagina-home tela-solucoes{% endblock %}
 
 {% block content %}
-
-<style>
-    /* sublinhado no item ativo do menu */
-    .pagina-home .main-nav a[aria-current="page"] {
-        text-decoration: underline;
-        text-underline-offset: 6px;
-    }
-    .solucoes-novo { position: relative; overflow: hidden; padding: 24px 0 56px; }
-    .solucoes-area { position: relative; width: min(807px, 100%); margin: 0 auto; padding: 0 24px; }
-    .solucoes-mancha { position: absolute; top: 24px; right: 0; width: clamp(0px, calc((100% - 790px) / 2), 280px); height: auto; aspect-ratio: 180 / 290; pointer-events: none; }
-    .solucoes-topo { position: relative; width: fit-content; }
-    .solucoes-topo h1 { margin: 0 0 6px; font-size: 2.2rem; font-weight: 700; line-height: 1.5; }
-    .solucoes-topo h1 span { display: block; }
-    .solucoes-topo h1 em { color: #35695f; font-style: normal; }
-    .solucoes-riscos { position: absolute; top: 8px; right: -190px; width: 64px; height: 70px; }
-    .solucoes-chamada { max-width: 290px; margin: 0 0 34px; font-family: var(--fonte-texto); font-size: 0.95rem; line-height: 1.4; }
-    .solucoes-grade { display: grid; grid-template-columns: repeat(2, minmax(0, 330px)); justify-content: space-between; gap: 56px 40px; }
-    .solucao-card {
-        display: grid;
-        grid-template-columns: 64px 1fr;
-        align-items: center;
-        column-gap: 16px;
-        padding: 16px 14px;
-        border-radius: 16px;
-        background: #f9f8f4;
-        box-shadow: 0 3px 0 #7599e0, 0 0 6px rgb(0 0 0 / 12%);
-        font-family: var(--fonte-texto);
-        transition: transform 0.25s ease;
-    }
-    .solucao-card:hover { transform: translateY(-4px); }
-    .solucao-card-icone { display: grid; place-items: center; width: 64px; height: 64px; color: #2b4a22; font-size: 3rem; }
-    .solucao-card-icone svg { width: 100%; height: 100%; }
-    .solucao-card h2 { margin: 0 0 8px; font-family: var(--fonte-texto); font-size: 1rem; font-weight: 700; line-height: 1.3; }
-    .solucao-card p { margin: 0 0 14px; font-size: 0.75rem; line-height: 1.45; }
-    .solucao-card a { display: inline-block; margin-left: 12px; color: #35695f; font-size: 0.8rem; font-weight: 700; text-decoration: none; }
-    .solucao-card a:hover { text-decoration: underline; }
-    .solucoes-banner {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 24px;
-        width: min(759px, 100% - 48px);
-        margin: 62px auto 0;
-        padding: 18px 40px;
-        border-radius: 34px;
-        background: #a8bd80;
-        font-family: var(--fonte-texto);
-    }
-    .solucoes-banner h2 { margin: 0 0 4px; font-family: var(--fonte-texto); font-size: 1.35rem; line-height: 1.35; }
-    .solucoes-banner p { max-width: 300px; margin: 0; font-size: 0.9rem; line-height: 1.4; }
-    .solucoes-banner a { padding: 6px 12px; border-radius: 7px; background: #35695f; color: #fff; font-size: 0.95rem; text-decoration: none; white-space: nowrap; }
-    .solucoes-banner a:hover { background: #28524a; }
-
-    @media (max-width: 900px) {
-        .solucoes-mancha { display: none; }
-        .solucoes-grade { justify-content: center; gap: 24px; }
-    }
-    @media (max-width: 700px) {
-        .solucoes-topo h1 { font-size: 1.7rem; }
-        .solucoes-riscos { display: none; }
-        .solucoes-grade { grid-template-columns: minmax(0, 420px); }
-        .solucao-card { grid-template-columns: 48px 1fr; column-gap: 12px; }
-        .solucao-card-icone { width: 48px; height: 48px; font-size: 2.2rem; }
-        .solucoes-banner { flex-direction: column; padding: 24px; text-align: center; }
-    }
-</style>
 
 <div class="solucoes-novo">
     <svg class="solucoes-mancha" viewBox="0 0 180 290" aria-hidden="true">

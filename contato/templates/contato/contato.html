@@ -5,49 +5,9 @@
     Contato - ESG no Ramo Alimentício
 {% endblock %}
 
-{% block body_class %}pagina-home{% endblock %}
+{% block body_class %}pagina-home tela-contato{% endblock %}
 
 {% block content %}
-
-<style>
-    .fundo-circulos { position: relative; overflow: hidden; isolation: isolate; }
-    .circulos { position: absolute; z-index: -1; width: 340px; height: 340px; pointer-events: none; }
-    .circulos span { position: absolute; width: 56%; height: 53%; border-radius: 50%; }
-    .contato-pagina { padding: 36px 0 56px; min-height: 600px; }
-    .contato-pagina .section-title { font-size: 2.2rem; margin-bottom: 4px; }
-    .contato-pagina .section-intro { margin-bottom: 40px; font-size: 0.85rem; }
-    .contato-pagina .contato-card { max-width: 340px; margin-top: 0; padding: 16px 28px 28px; border-radius: 0; background: #f2f0f0; box-shadow: none; }
-    .contato-pagina .contato-card-titulo { color: #3448cf; font-family: var(--fonte-texto); font-size: 1.05rem; font-weight: 700; }
-    .contato-pagina .campo-icone { display: none; }
-    .contato-pagina .campo-com-icone input,
-    .contato-pagina .campo-com-icone textarea { padding: 10px 12px; border-radius: 0; background: #fff; }
-    .contato-pagina .campo-com-icone ::placeholder { color: transparent; }
-    .contato-pagina .form-grupo label { font-weight: 700; font-size: 0.8rem; }
-    .contato-pagina .botao-formulario { border-radius: 0; background: #3448cf; text-transform: none; font-size: 0.9rem; }
-    .contato-pagina .botao-icone { display: none; }
-    .circulos-direita { top: 20px; right: -50px; }
-    .circulos-esquerda { bottom: -90px; left: -70px; }
-    @media (max-width: 900px) { .circulos { display: none; } }
-
-    /* a área vai até o rodapé, sem vão em branco */
-    .pagina-home main { display: flex; flex-direction: column; }
-    .pagina-home .fundo-circulos { flex: 1; }
-
-    /* telas grandes */
-    @media (min-width: 1400px) and (min-height: 750px) {
-        .contato-pagina { padding: 20px 0 32px; }
-        .contato-pagina .section-title { font-size: 2.5rem; }
-        .contato-pagina .section-intro { font-size: 1.05rem; margin-bottom: 22px; }
-        .contato-pagina .contato-card { max-width: 480px; padding: 18px 40px 26px; }
-        .contato-pagina .contato-card-titulo { font-size: 1.4rem; }
-        .contato-pagina .form-grupo label { font-size: 0.95rem; }
-        .contato-pagina .campo-com-icone input { padding-block: 9px; }
-        .contato-pagina .form-grupo { margin-bottom: 10px; }
-        .contato-pagina .campo-com-icone textarea { min-height: 100px; }
-        .contato-pagina .botao-formulario { font-size: 1rem; padding-block: 11px; }
-        .circulos { width: 460px; height: 460px; }
-    }
-</style>
 
 <section class="section contato-pagina fundo-circulos">
     <div class="circulos circulos-direita" aria-hidden="true">

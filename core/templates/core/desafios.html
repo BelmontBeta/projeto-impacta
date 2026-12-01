@@ -2,83 +2,9 @@
 
 {% block title %}Desafios - ESG no Ramo Alimentício{% endblock %}
 
-{% block body_class %}pagina-home{% endblock %}
+{% block body_class %}pagina-home tela-desafios{% endblock %}
 
 {% block content %}
-
-<style>
-    /* sublinhado no item ativo do menu */
-    .pagina-home .main-nav a[aria-current="page"] {
-        text-decoration: underline;
-        text-underline-offset: 6px;
-    }
-    .desafios-novo { position: relative; overflow: hidden; padding: 24px 0 56px; }
-    .desafios-area { position: relative; width: min(807px, 100%); margin: 0 auto; padding: 0 24px; }
-    .desafios-mancha { position: absolute; top: 24px; right: 0; width: clamp(0px, calc((100% - 790px) / 2), 300px); height: auto; aspect-ratio: 220 / 345; pointer-events: none; }
-    .desafios-topo { position: relative; width: fit-content; }
-    .desafios-topo h1 { margin: 0 0 32px; font-size: 2.2rem; font-weight: 700; line-height: 1.5; }
-    .desafios-topo h1 span { display: block; }
-    .desafios-topo h1 em { color: #35695f; font-style: normal; }
-    .desafios-riscos { position: absolute; top: -8px; right: -104px; width: 64px; height: 70px; }
-    .desafios-chamada { max-width: 290px; margin: 0 0 30px; font-family: var(--fonte-texto); font-size: 0.9rem; line-height: 1.35; }
-    .desafios-grade { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 357px)); gap: 32px 45px; }
-    .desafio-card {
-        display: grid;
-        grid-template-columns: 68px 1fr;
-        align-items: center;
-        column-gap: 20px;
-        min-height: 152px;
-        padding: 14px 12px 14px 20px;
-        border-radius: 16px;
-        background: #f9f8f4;
-        box-shadow: 0 3px 0 #7599e0, 0 0 6px rgb(0 0 0 / 12%);
-        font-family: var(--fonte-texto);
-        transition: transform 0.25s ease;
-    }
-    .desafio-card:hover { transform: translateY(-4px); }
-    .desafio-card-icone { width: 68px; height: 68px; color: #2b4a22; }
-    .desafio-card-icone svg { width: 100%; height: 100%; }
-    .desafio-card h2 { margin: 0 0 14px; font-family: var(--fonte-texto); font-size: 0.95rem; font-weight: 700; }
-    .desafio-card p { margin: 0; font-size: 0.875rem; line-height: 1.4; }
-    .desafios-banner {
-        display: flex;
-        align-items: center;
-        gap: 18px;
-        width: min(759px, 100% - 48px);
-        min-height: 126px;
-        margin: 62px auto 0;
-        padding: 18px 24px;
-        border-radius: 34px;
-        background: #a8bd80;
-        color: #fff;
-    }
-    .desafios-banner > svg { flex-shrink: 0; width: 48px; height: 48px; }
-    .desafios-banner p { flex: 1; margin: 0; font-family: var(--fonte-texto); font-size: 1.15rem; line-height: 1.5; }
-    .desafios-banner a {
-        padding: 6px 12px;
-        border-radius: 7px;
-        background: #35695f;
-        color: #fff;
-        font-family: var(--fonte-texto);
-        font-size: 0.9rem;
-        text-decoration: none;
-        white-space: nowrap;
-    }
-    .desafios-banner a:hover { background: #28524a; }
-
-    @media (max-width: 1000px) {
-        .desafios-mancha { display: none; }
-        .desafios-grade { justify-content: center; gap: 24px; }
-    }
-    @media (max-width: 700px) {
-        .desafios-topo h1 { font-size: 1.7rem; }
-        .desafios-riscos { display: none; }
-        .desafios-grade { grid-template-columns: minmax(0, 420px); }
-        .desafio-card { grid-template-columns: 48px 1fr; column-gap: 14px; }
-        .desafio-card-icone { width: 48px; height: 48px; }
-        .desafios-banner { flex-direction: column; text-align: center; margin-top: 40px; }
-    }
-</style>
 
 <div class="desafios-novo">
     <svg class="desafios-mancha" viewBox="0 0 220 345" aria-hidden="true">
