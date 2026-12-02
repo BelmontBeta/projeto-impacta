@@ -364,6 +364,34 @@
             }
         }
 
+        async function geocodificarNoNavegador(q) {
+            try {
+                const r = await fetch(
+                    "https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q=" + encodeURIComponent(q),
+                    { headers: { "Accept": "application/json" } }
+                );
+                if (r.ok) {
+                    const g = await r.json();
+                    if (g.length) return { lat: g[0].lat, lon: g[0].lon, nome: g[0].display_name };
+                    return null;
+                }
+            } catch (e) { console.warn("Nominatim (navegador) falhou:", e); }
+
+            try {
+                const r = await fetch("https://photon.komoot.io/api/?limit=1&q=" + encodeURIComponent(q));
+                if (r.ok) {
+                    const d = await r.json();
+                    const f = (d.features || [])[0];
+                    if (f) {
+                        const p = f.properties || {};
+                        const nome = [p.name, p.city, p.state, p.country].filter(Boolean).join(", ");
+                        return { lat: f.geometry.coordinates[1], lon: f.geometry.coordinates[0], nome: nome || q };
+                    }
+                }
+            } catch (e) { console.warn("Photon (navegador) falhou:", e); }
+            return null;
+        }
+
         async function buscar() {
             const q = campoBusca.value.trim();
             const insumo = campoInsumo.value.trim();
@@ -375,11 +403,22 @@
             contador.textContent = "Buscando...";
             avisoLimite.textContent = "";
 
+            let extra = "";
+
             for (let tentativa = 0; tentativa < 3; tentativa++) {
                 try {
-                    const url = `${URL_API_LOCAIS}?q=${encodeURIComponent(q)}&raio=${campoRaio.value}&insumo=${encodeURIComponent(insumo)}`;
+                    const url = `${URL_API_LOCAIS}?q=${encodeURIComponent(q)}&raio=${campoRaio.value}&insumo=${encodeURIComponent(insumo)}${extra}`;
                     const resposta = await fetch(url);
                     const dados = await resposta.json();
+
+                    // Servidor não conseguiu geocodificar: geocodifica no navegador.
+                    if (resposta.status === 502 && !extra) {
+                        const geo = await geocodificarNoNavegador(q);
+                        if (geo) {
+                            extra = `&lat=${geo.lat}&lon=${geo.lon}&nome=${encodeURIComponent(geo.nome)}`;
+                            continue;
+                        }
+                    }
 
                     if ((resposta.status === 503 || resposta.status === 429) && tentativa < 2) {
                         const espera = Math.max(2, parseInt(resposta.headers.get("Retry-After") || "2", 10));

@@ -433,7 +433,24 @@ def api_locais(request):
 
     # Primeiro, encontra as coordenadas (Nominatim, com Photon de reserva).
     try:
-        achado = _geocodificar(q)
+        achado = None
+
+        # Coordenadas enviadas pelo navegador (geocodificadas no cliente
+        # quando o servidor não consegue acessar Nominatim/Photon).
+        try:
+            lat_cli = float(request.GET.get("lat", ""))
+            lon_cli = float(request.GET.get("lon", ""))
+            if -90 <= lat_cli <= 90 and -180 <= lon_cli <= 180:
+                achado = (
+                    lat_cli,
+                    lon_cli,
+                    request.GET.get("nome", "").strip()[:200] or q,
+                )
+        except (TypeError, ValueError):
+            pass
+
+        if achado is None:
+            achado = _geocodificar(q)
 
         if not achado:
             return JsonResponse(
