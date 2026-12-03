@@ -16,6 +16,13 @@
         <span style="left:20%; top:47%; background:rgb(155 210 100 / 35%)"></span>
     </div>
 
+    <form method="post" action="{% url 'entrar_demo' %}" class="demo-canto">
+        {% csrf_token %}
+        <button type="submit" class="demo-botao" title="Entrar numa conta de demonstração com dados fictícios">
+            Ver conta Demo
+        </button>
+    </form>
+
     <div class="auth-card auth-{{ modo }}" id="auth-card">
 
         <!-- PAINEL AZUL -->

@@ -349,6 +349,20 @@ def senha_redefinida(request):
 
 
 @require_POST
+def entrar_demo(request):
+    """Entra na conta demonstrativa, já preenchida com dados fictícios."""
+    from .demo import preparar_conta_demo
+
+    usuario = preparar_conta_demo()
+    login(
+        request,
+        usuario,
+        backend="django.contrib.auth.backends.ModelBackend",
+    )
+    return redirect(DESTINO_PADRAO)
+
+
+@require_POST
 def sair(request):
     logout(request)
     return redirect("home")

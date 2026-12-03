@@ -2840,3 +2840,24 @@ main {
         height: 460px;
     }
 }
+
+/* Botão de demonstração (canto da tela de acesso) */
+.auth-section { position: relative; }
+.demo-canto {
+    position: absolute;
+    top: 20px;
+    right: 56px;
+    z-index: 5;
+    margin: 0;
+}
+.demo-botao {
+    padding: 12px 24px;
+    border: 1px dashed #497ecc;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 85%);
+    color: #2c5aa0;
+    font-size: 1.05rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+.demo-botao:hover { background: #497ecc; color: #fff; }
