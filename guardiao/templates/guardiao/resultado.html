@@ -3,13 +3,23 @@
 {% block title %}Seu diagnóstico · Guardião ESG{% endblock %}
 
 {% block content %}
-<main class="g-pagina">
+
+<!-- Círculos decorativos (estilos em guardiao.css) -->
+<div class="rs-blobs" aria-hidden="true">
+    <span class="rs-blob e1"></span>
+    <span class="rs-blob e2"></span>
+    <span class="rs-blob e3"></span>
+    <span class="rs-blob e4"></span>
+</div>
+
+<main class="g-pagina res-pagina">
 
     <p class="g-eyebrow">Diagnóstico concluído</p>
-    <h1 class="g-titulo" style="font-size: 40px;">Seu diagnóstico está pronto!</h1>
+    <h1 class="g-titulo">Seu diagnóstico está pronto!</h1>
 
     <div class="res-grade">
 
+        <!-- Nota geral (anel mantido, muda de cor conforme o nível) -->
         <section class="g-cartao res-nota" aria-label="Nota geral">
             <div class="res-anel">
                 <svg viewBox="0 0 140 140" aria-hidden="true">
@@ -36,6 +46,7 @@
             {% endif %}
         </section>
 
+        <!-- Resultado por pilar -->
         <section class="g-cartao res-pilares" aria-label="Resultado por pilar">
             <span class="g-rotulo">Resultado por pilar</span>
 
@@ -44,8 +55,8 @@
                     <div class="g-selo fundo-{{ pilar.classe }}">{{ pilar.letra }}</div>
                     <div class="res-pilar-corpo">
                         <div class="res-pilar-topo">
-                            <span class="res-pilar-nome">{{ pilar.nome }}</span>
-                            <span class="res-pilar-nota cor-{{ pilar.classe }}">{{ pilar.nota }}<small>/100</small></span>
+                            <span class="res-pilar-nome cor-{{ pilar.classe }}">{{ pilar.nome }}</span>
+                            <span class="res-pilar-nota">{{ pilar.nota }}<small>/100</small></span>
                         </div>
                         <div class="g-barra"><span class="fundo-{{ pilar.classe }}" style="width: {{ pilar.largura }}%"></span></div>
                         <p class="res-pilar-desc">{{ pilar.descricao }}</p>
@@ -56,7 +67,7 @@
 
     </div>
 
-    <div class="g-acoes">
+    <div class="g-acoes res-acoes">
         <a class="g-botao contorno" href="{% url 'guardiao:resultado_detalhado' diagnostico.pk %}">Ver resultados detalhados</a>
         <a class="g-botao" href="{% url 'guardiao:plano' diagnostico.pk %}">Ver plano de ação</a>
     </div>

@@ -1650,3 +1650,675 @@ a.quiz-item:hover .quiz-item-texto { color: var(--g-azul); }
         grid-template-columns: 1fr;
     }
 }
+
+/* ===== Cabeçalho no padrão do Figma ===== */
+.g-logo {
+    color: #4a7fd4;
+    font-family: var(--g-fonte-titulo);
+}
+
+.g-menu a {
+    color: #000;
+    font-family: var(--g-fonte-titulo);
+    font-size: 15px;
+}
+
+.g-menu a:hover {
+    background: transparent;
+    color: #4a7fd4;
+}
+
+.g-menu a.ativo {
+    background: transparent;
+    color: #3f5fd9;
+    font-weight: 400;
+}
+
+/* =====================================================
+   PÁGINA DE PERGUNTAS — novo design (Figma)
+   COLE ESTE BLOCO NO FINAL DO guardiao.css
+   (precisa ficar depois do CSS antigo do .quiz para sobrescrevê-lo)
+   ===================================================== */
+
+/* ---------- Fundo e cabeçalho (só em páginas com .quiz) ---------- */
+body.guardiao:has(.quiz) {
+    background: #fff;
+}
+
+body.guardiao:has(.quiz) .g-navbar {
+    background: transparent;
+    border-bottom: none;
+}
+
+/* ---------- Círculos decorativos ---------- */
+/* ---------- Círculos decorativos ---------- */
+.qz-blobs {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 19.2vw;
+    height: 39vw;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.qz-blobs-base {
+    position: fixed;
+    left: 0;
+    bottom: 0;
+    width: 34vw;
+    height: 24.4vw;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.qz-blob {
+    position: absolute;
+    border-radius: 50%;
+}
+
+/* canto superior direito */
+.qz-blobs .c4 { left: 0;      top: 17.4vw; width: 23.8vw; height: 21.3vw; background: rgba(205, 230, 170, 0.60); }
+.qz-blobs .c1 { left: 0.85vw; top: 8.5vw;  width: 21vw;   height: 19.6vw; background: rgba(205, 230, 170, 0.65); }
+.qz-blobs .c2 { left: 7.8vw;  top: 3.8vw;  width: 18.3vw; height: 19.1vw; background: rgba(139, 195, 128, 0.70); }
+.qz-blobs .c3 { left: 5.5vw;  top: 8.5vw;  width: 19.6vw; height: 21.3vw; background: rgba(110, 150, 200, 0.55); }
+
+/* canto inferior esquerdo */
+.qz-blobs-base .d1 { left: -5.1vw; top: 4.3vw;  width: 20.8vw; height: 22.9vw; background: rgba(120, 150, 215, 0.60); }
+.qz-blobs-base .d2 { left: 2.1vw;  top: 0;      width: 25vw;   height: 18.7vw; background: rgba(205, 230, 170, 0.65); }
+.qz-blobs-base .d3 { left: 5.3vw;  top: 10.9vw; width: 25.2vw; height: 17vw;   background: rgba(139, 195, 128, 0.65); }
+/* ---------- Estrutura ---------- */
+.quiz {
+    position: relative;
+    z-index: 1;
+    font-family: "Poppins", Arial, Helvetica, sans-serif;
+}
+
+@media (min-width: 861px) {
+    .quiz { grid-template-columns: 250px 1fr; }
+}
+
+/* ---------- Barra lateral (compacta e translúcida) ---------- */
+.quiz-lateral {
+    align-self: start;
+    background: rgba(236, 236, 236, 0.7);
+    border-right: none;
+    border-bottom: none;
+    padding: 16px 16px 18px;
+}
+
+.quiz-progresso-titulo {
+    color: #000;
+    font-size: 13px;
+    font-weight: 400;
+}
+
+.quiz-progresso-numero {
+    font-size: 12px;
+    color: #000;
+}
+
+.quiz-lateral .g-barra { background: #c9c9c9; }
+.quiz-lateral .g-barra > span { background: #4a7fd4; }
+
+.quiz-lista { gap: 0; }
+
+.quiz-item {
+    align-items: flex-start;
+    gap: 6px;
+    padding: 3px 2px;
+    color: #000;
+    font-size: 10px;
+    line-height: 1.25;
+}
+
+/* mostra no máximo 2 linhas por pergunta */
+.quiz-item-texto {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+    white-space: normal;
+}
+
+.quiz-bolinha {
+    width: 18px;
+    color: #000;
+    font-size: 11px;
+    font-weight: 400;
+}
+
+.quiz-item.feita,
+.quiz-item.feita .quiz-bolinha { color: #000; }
+.quiz-item.feita .g-icone { color: #46944B; }
+
+.quiz-item.atual {
+    background: transparent;
+    color: #000;
+    font-weight: 600;
+}
+.quiz-item.atual .quiz-bolinha { color: #4a7fd4; }
+
+a.quiz-item:hover { background: rgba(0, 0, 0, 0.05); }
+a.quiz-item:hover .quiz-item-texto { color: #4a7fd4; }
+
+/* ---------- Pergunta ---------- */
+.quiz-principal { padding: 70px 6% 60px; }
+.quiz-conteudo { max-width: 920px; }
+
+.quiz-pergunta {
+    font-family: "Poppins", Arial, Helvetica, sans-serif;
+    font-size: clamp(1.5rem, 2.6vw, 2.7rem);
+    font-weight: 600;
+    line-height: 1.35;
+    color: #000;
+    margin: 0;
+}
+
+/* etiqueta do pilar fica embaixo do título */
+.quiz .quiz-conteudo .g-pilula {
+    margin: 14px 0 0;
+    padding-left: 0;
+    font-size: 13px;
+    font-weight: 400;
+}
+
+.quiz .g-pilula.ambiental { background: transparent; color: #46944B; }
+.quiz .g-pilula.ambiental .g-pilula-letra { background: #46944B; }
+
+/* ---------- Opções de resposta ---------- */
+.quiz-opcoes {
+    grid-template-columns: repeat(2, minmax(0, 200px));
+    gap: 28px 36px;
+    margin-top: 80px;
+}
+
+.quiz-opcao-cartao {
+    position: relative;
+    justify-content: center;
+    min-height: 40px;
+    padding: 0 16px;
+    border: 2px solid transparent;
+    border-radius: 2px;
+    background: #ececec;
+    color: #000;
+    font-size: 13px;
+    font-weight: 400;
+    text-align: center;
+}
+
+.quiz-opcao:hover .quiz-opcao-cartao {
+    border-color: transparent;
+    background: #e0e0e0;
+}
+
+.quiz-opcao input:checked + .quiz-opcao-cartao {
+    border-color: #4a7fd4;
+    background: #e3e9f7;
+    color: #000;
+}
+
+.quiz-opcao-marca {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    width: 18px;
+    height: 18px;
+    margin-top: -9px;
+    background: #4a7fd4;
+}
+
+/* ---------- Rodapé: Sair / Próxima ---------- */
+.quiz-rodape-acoes {
+    max-width: 436px;
+    margin-top: 56px;
+}
+
+.quiz .g-voltar {
+    color: #000;
+    font-size: 13px;
+    font-weight: 400;
+}
+
+.quiz .g-voltar:hover { color: #4a7fd4; }
+
+.quiz .g-botao {
+    min-width: 200px;
+    height: 40px;
+    padding: 0 16px;
+    border: none;
+    border-radius: 2px;
+    background: #ececec;
+    color: #000;
+    font-family: "Poppins", Arial, Helvetica, sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    box-shadow: 0 3px 4px rgba(0, 0, 0, 0.25);
+}
+
+.quiz .g-botao:hover { background: #e0e0e0; }
+
+/* ---------- Celular ---------- */
+@media (max-width: 860px) {
+    .qz-blobs { width: 40vw; height: 60vw; opacity: .4; }
+    .qz-blobs .c1 { left: 0;    top: 12vw; width: 36vw; height: 38vw; }
+    .qz-blobs .c2 { left: 14vw; top: 0;    width: 40vw; height: 26vw; }
+    .qz-blobs .c3 { left: 10vw; top: 16vw; width: 34vw; height: 28vw; }
+    .qz-blobs .c4 { left: 6vw;  top: 34vw; width: 40vw; height: 40vw; }
+    .qz-blobs-base { display: none; }
+
+    .quiz-principal { padding: 36px 20px 40px; }
+    .quiz-opcoes { grid-template-columns: 1fr; margin-top: 40px; }
+    .quiz .g-botao { min-width: 0; }
+}
+
+/* ===== Botão "Conta" no padrão do Figma ===== */
+.g-conta-botao .g-conta-nome {
+    font-size: 0;               /* esconde o nome do usuário */
+}
+
+.g-conta-botao .g-conta-nome::after {
+    content: "Conta";
+    font-size: 15px;
+    font-family: var(--g-fonte-titulo);
+    color: #000;
+}
+
+.g-conta-botao .g-conta-icone {
+    width: 24px;
+    height: 24px;
+    font-size: 0;               /* esconde a letra "J" */
+    background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23444' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Ccircle cx='12' cy='10' r='3'/%3E%3Cpath d='M6.2 19.2c1.2-2.4 3.4-3.7 5.8-3.7s4.6 1.3 5.8 3.7'/%3E%3C/svg%3E") center / 24px no-repeat;
+}
+
+/* =====================================================
+   PÁGINA DE RESULTADO — novo design (Figma)
+   COLE ESTE BLOCO NO FINAL DO guardiao.css
+   O anel da nota (.res-anel*) NÃO foi alterado.
+   ===================================================== */
+
+/* ---------- Fundo e cabeçalho (só nesta página) ---------- */
+body.guardiao:has(.res-pagina) {
+    background: #fff;
+}
+
+body.guardiao:has(.res-pagina) .g-navbar {
+    background: transparent;
+    border-bottom: none;
+}
+
+/* ---------- Círculos do canto inferior direito ---------- */
+.rs-blobs {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    width: 33.3vw;
+    height: 23.3vw;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.rs-blob {
+    position: absolute;
+    border-radius: 50%;
+}
+
+.rs-blobs .e1 { left: 0;      top: 12vw;  width: 26.2vw; height: 19vw;   background: rgba(160, 235, 205, 0.65); }
+.rs-blobs .e2 { left: 5.8vw;  top: 0.6vw; width: 26.2vw; height: 18.5vw; background: rgba(205, 230, 170, 0.70); }
+.rs-blobs .e3 { left: 18.5vw; top: 0;     width: 18vw;   height: 15.6vw; background: rgba(100, 200, 150, 0.70); }
+.rs-blobs .e4 { left: 13.3vw; top: 9.3vw; width: 22vw;   height: 16vw;   background: rgba(95, 150, 190, 0.60); }
+
+/* ---------- Estrutura da página ---------- */
+.res-pagina {
+    position: relative;
+    z-index: 1;
+    max-width: none;
+    padding: 36px 5% 24px;
+}
+
+.res-pagina .g-eyebrow {
+    color: #4a7fd4;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    margin-bottom: 2px;
+}
+
+.res-pagina .g-titulo {
+    font-family: "Poppins", Arial, Helvetica, sans-serif;
+    font-size: clamp(2rem, 3.4vw, 3.2rem);
+    font-weight: 700;
+    color: #000;
+}
+
+.res-pagina .res-grade {
+    grid-template-columns: 5fr 9fr;
+    gap: 40px;
+    margin-top: 32px;
+}
+
+/* ---------- Cartões cinza ---------- */
+.res-pagina .g-cartao {
+    background: rgba(236, 236, 236, 0.88);
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 3px 4px rgba(0, 0, 0, 0.25);
+}
+
+/* ---------- Cartão da nota ---------- */
+.res-pagina .res-nota {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 28px;
+}
+
+.res-pagina .res-nota .g-nivel {
+    padding: 10px 26px;
+    border-radius: 4px;
+    background: #a7bde0;
+    color: #000;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.res-pagina .res-frase {
+    max-width: 260px;
+    color: #000;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.5;
+    margin: 18px auto 0;
+}
+
+.res-pagina .res-evolucao {
+    margin: 4px 0 0;
+    color: #000;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* ---------- Cartão dos pilares ---------- */
+.res-pagina .res-pilares { padding: 28px 40px 34px; }
+
+.res-pagina .res-pilares .g-rotulo {
+    color: #000;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    margin-bottom: 26px;
+}
+
+.res-pagina .res-pilar { gap: 18px; }
+.res-pagina .res-pilar + .res-pilar { margin-top: 24px; }
+
+.res-pagina .g-selo {
+    width: 44px;
+    height: 44px;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* cores por pilar: Ambiental verde, Social e Governança azul */
+.res-pagina .fundo-ambiental  { background: #46944B; }
+.res-pagina .fundo-social,
+.res-pagina .fundo-governanca { background: #4a7fd4; }
+
+.res-pagina .res-pilar-nome {
+    font-size: 14px;
+    font-weight: 700;
+}
+.res-pagina .res-pilar-nome.cor-ambiental  { color: #46944B; }
+.res-pagina .res-pilar-nome.cor-social,
+.res-pagina .res-pilar-nome.cor-governanca { color: #4a7fd4; }
+
+.res-pagina .res-pilar-nota {
+    color: #000;
+    font-size: 13px;
+    font-weight: 700;
+}
+.res-pagina .res-pilar-nota small {
+    color: #000;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.res-pagina .res-pilares .g-barra {
+    height: 5px;
+    background: #b9b9b9;
+    border-radius: 3px;
+}
+
+.res-pagina .res-pilar-desc {
+    color: #000;
+    font-size: 11px;
+    margin-top: 8px;
+}
+
+/* ---------- Botões azuis ---------- */
+.res-pagina .res-acoes {
+    gap: 50px;
+    margin-top: 28px;
+}
+
+.res-pagina .res-acoes .g-botao,
+.res-pagina .res-acoes .g-botao.contorno {
+    min-width: 190px;
+    height: 44px;
+    padding: 0 20px;
+    border: none;
+    border-radius: 6px;
+    background: #4a7fd4;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 400;
+    box-shadow: 0 3px 4px rgba(0, 0, 0, 0.25);
+}
+
+.res-pagina .res-acoes .g-botao:hover,
+.res-pagina .res-acoes .g-botao.contorno:hover {
+    background: #3b6dbd;
+}
+
+/* ---------- Telas menores ---------- */
+@media (max-width: 1000px) {
+    .res-pagina .res-grade { grid-template-columns: 1fr; gap: 24px; }
+}
+
+@media (max-width: 700px) {
+    .res-pagina { padding: 28px 18px 20px; }
+    .res-pagina .res-pilares { padding: 24px 20px; }
+    .res-pagina .res-acoes { gap: 14px; }
+    .rs-blobs { opacity: .4; }
+}
+
+/* =====================================================
+   PÁGINA DE RESULTADO POR PILAR — novo design (Figma)
+   COLE ESTE BLOCO NO FINAL DO guardiao.css
+   ===================================================== */
+
+/* ---------- Fundo e cabeçalho (só nesta página) ---------- */
+body.guardiao:has(.det-pagina) {
+    background: #fff;
+}
+
+body.guardiao:has(.det-pagina) .g-navbar {
+    background: transparent;
+    border-bottom: none;
+}
+
+/* ---------- Círculos do canto inferior direito ---------- */
+.dt-blobs {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    width: 30.7vw;
+    height: 40vw;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.dt-blob {
+    position: absolute;
+    border-radius: 50%;
+}
+
+.dt-blobs .f1 { left: 0;      top: 9.2vw;  width: 27.2vw; height: 21.9vw; background: rgba(205, 230, 170, 0.55); }
+.dt-blobs .f2 { left: 9.2vw;  top: 0;      width: 24vw;   height: 21.5vw; background: rgba(205, 230, 170, 0.60); }
+.dt-blobs .f3 { left: 0.2vw;  top: 25.4vw; width: 20.1vw; height: 18vw;   background: rgba(110, 140, 210, 0.55); }
+.dt-blobs .f4 { left: 16.6vw; top: 16.9vw; width: 20vw;   height: 24vw;   background: rgba(110, 190, 130, 0.55); }
+.dt-blobs .f5 { left: 19.9vw; top: 6.5vw;  width: 14vw;   height: 18.5vw; background: rgba(110, 160, 160, 0.50); }
+
+/* ---------- Estrutura da página ---------- */
+.det-pagina {
+    position: relative;
+    z-index: 1;
+    max-width: none;
+    padding: 36px 6% 40px;
+}
+
+.det-pagina .g-voltar {
+    color: #000;
+    font-size: 13px;
+    margin-bottom: 14px;
+}
+
+.det-pagina .g-voltar:hover { color: #4a7fd4; }
+
+.det-pagina .g-titulo {
+    font-family: "Poppins", Arial, Helvetica, sans-serif;
+    font-size: clamp(1.8rem, 2.6vw, 2.6rem);
+    font-weight: 700;
+    color: #000;
+}
+
+.det-pagina .g-subtitulo {
+    color: #000;
+    font-size: 14px;
+    margin: 6px 0 28px;
+}
+
+.det-pagina .det-lista {
+    width: min(100%, 1000px);
+    gap: 18px;
+}
+
+/* ---------- Cartões cinza ---------- */
+.det-pagina .g-cartao {
+    background: rgba(236, 236, 236, 0.9);
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 2px 3px rgba(0, 0, 0, 0.2);
+}
+
+.det-pagina .det-pilar summary {
+    gap: 18px;
+    padding: 20px 26px;
+}
+
+.det-pagina .g-selo {
+    width: 40px;
+    height: 40px;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 400;
+}
+
+/* cores por pilar: Ambiental verde, Social e Governança azul */
+.det-pagina .fundo-ambiental  { background: #46944B; }
+.det-pagina .fundo-social,
+.det-pagina .fundo-governanca { background: #4a7fd4; }
+
+.det-pagina .res-pilar-nome {
+    color: #000;
+    font-size: 14px;
+    font-weight: 400;
+}
+
+.det-pagina .res-pilar-nota,
+.det-pagina .res-pilar-nota small {
+    color: #000;
+    font-size: 12px;
+    font-weight: 400;
+}
+
+.det-pagina .det-pilar .g-barra {
+    height: 3px;
+    background: #b9b9b9;
+    border-radius: 2px;
+}
+
+.det-pagina .det-chevron { color: #000; }
+
+/* ---------- Conteúdo aberto ---------- */
+.det-pagina .det-conteudo {
+    border-top: none;
+    padding: 0 26px 24px;
+}
+
+.det-pagina .det-conteudo > p {
+    color: #000;
+    font-size: 12px;
+    margin: 4px 0 6px;
+}
+
+/* frase do nível: texto simples, sem fundo */
+.det-pagina .g-nivel.pequeno {
+    padding: 0;
+    background: transparent;
+    color: #000;
+    font-size: 10px;
+    font-weight: 400;
+}
+
+.det-pagina .det-respostas { margin-top: 14px; }
+
+.det-pagina .det-resposta {
+    border-top: none;
+    padding: 7px 0;
+    font-size: 11px;
+}
+
+.det-pagina .det-resposta-pergunta { color: #000; flex: 1; }
+
+/* coluna das respostas alinhada à esquerda, como no Figma */
+.det-pagina .det-resposta-valor {
+    width: 190px;
+    color: #000;
+    font-weight: 400;
+}
+
+.det-pagina .det-ponto { width: 7px; height: 7px; }
+
+/* ---------- Botão ---------- */
+.det-pagina .det-acoes { margin-top: 28px; }
+
+.det-pagina .det-acoes .g-botao {
+    min-width: 190px;
+    height: 44px;
+    padding: 0 20px;
+    border: none;
+    border-radius: 6px;
+    background: #4a7fd4;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 400;
+    box-shadow: 0 3px 4px rgba(0, 0, 0, 0.25);
+}
+
+.det-pagina .det-acoes .g-botao:hover { background: #3b6dbd; }
+
+/* ---------- Telas menores ---------- */
+@media (max-width: 860px) {
+    .dt-blobs { opacity: .35; }
+}
+
+@media (max-width: 700px) {
+    .det-pagina { padding: 28px 18px 30px; }
+    .det-pagina .det-resposta-valor { width: auto; }
+}

@@ -3,8 +3,24 @@
 {% block title %}Pergunta {{ numero }} de {{ total }} · Guardião ESG{% endblock %}
 
 {% block content %}
+
+<!-- Círculos decorativos (estilos em guardiao.css) -->
+<div class="qz-blobs" aria-hidden="true">
+    <span class="qz-blob c4"></span>
+    <span class="qz-blob c1"></span>
+    <span class="qz-blob c2"></span>
+    <span class="qz-blob c3"></span>
+</div>
+
+<div class="qz-blobs-base" aria-hidden="true">
+    <span class="qz-blob d1"></span>
+    <span class="qz-blob d2"></span>
+    <span class="qz-blob d3"></span>
+</div>
+
 <div class="quiz">
 
+    <!-- Barra lateral: progresso -->
     <aside class="quiz-lateral" aria-label="Progresso do diagnóstico">
         <div class="quiz-progresso-titulo">Progresso</div>
         <div class="quiz-progresso-numero">{{ numero }}<small> / {{ total }}</small></div>
@@ -41,13 +57,14 @@
         </ol>
     </aside>
 
+    <!-- Pergunta atual -->
     <section class="quiz-principal">
         <form class="quiz-conteudo" method="post" novalidate>
             {% csrf_token %}
 
-            {% include "guardiao/partials/pilula_pilar.html" with pilar=pilar nome=item.pilar %}
-
             <h1 class="g-titulo quiz-pergunta" id="pergunta">{{ item.pergunta }}</h1>
+
+            {% include "guardiao/partials/pilula_pilar.html" with pilar=pilar nome=item.pilar %}
 
             <fieldset class="quiz-opcoes" aria-labelledby="pergunta">
                 {% for valor, texto in opcoes %}

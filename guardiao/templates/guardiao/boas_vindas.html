@@ -3,11 +3,84 @@
 {% block title %}Guardião ESG{% endblock %}
 
 {% block extra_head %}
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
+    /* ===== Fundo e cabeçalho (só nesta página) ===== */
+    body.guardiao {
+        background: #fff;
+    }
+
+    .g-navbar {
+        background: transparent;
+        border-bottom: none;
+    }
+
+    /* ===== Círculos do canto direito ===== */
+    .bv-blobs {
+        display: none;
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 20.3vw;
+        height: 37vw;
+        overflow: hidden;
+        z-index: 0;
+        pointer-events: none;
+    }
+
+    /* só aparece quando a aba "Diagnóstico" está aberta */
+    body:has(#slide-diagnostico.ativo) .bv-blobs {
+        display: block;
+    }
+
+    .bv-blob {
+        position: absolute;
+        border-radius: 50%;
+    }
+
+    .bv-blob.b1 {
+        left: 0;
+        top: 6.2vw;
+        width: 16.8vw;
+        height: 18.7vw;
+        background: #e0efce;
+    }
+
+    .bv-blob.b2 {
+        left: 4.7vw;
+        top: -4vw;
+        width: 19.7vw;
+        height: 22vw;
+        background: #a9d49a;
+        opacity: .9;
+    }
+
+    .bv-blob.b3 {
+        left: 4.9vw;
+        top: 10.4vw;
+        width: 18vw;
+        height: 20.5vw;
+        background: #a5c7b8;
+        opacity: .9;
+    }
+
+    .bv-blob.b4 {
+        left: 8.3vw;
+        top: 16.6vw;
+        width: 17vw;
+        height: 20.3vw;
+        background: #e0efce;
+        opacity: .92;
+    }
+
+    /* ===== Conteúdo ===== */
     .conteudo {
-        max-width: 1100px;
-        margin: 0 auto;
-        padding: 70px 30px;
+        position: relative;
+        z-index: 1;
+        max-width: none;
+        margin: 0;
+        padding: 70px 8% 30px;
+        font-family: "Poppins", Arial, Helvetica, sans-serif;
     }
 
     .slide {
@@ -20,87 +93,86 @@
     }
 
     @keyframes aparecer {
-        from { opacity: 0; transform: translateY(8px); }
-        to   { opacity: 1; transform: translateY(0); }
+        from {
+            opacity: 0;
+            transform: translateY(8px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
     }
 
     .titulo {
-        max-width: 850px;
-        font-family: Georgia, "Times New Roman", serif;
-        font-size: 48px;
-        line-height: 1.15;
-        color: #202b3c;
-        margin-bottom: 25px;
+        max-width: none;
+        font-family: "Poppins", Arial, Helvetica, sans-serif;
+        font-size: clamp(1.8rem, 3vw, 3rem);
+        font-weight: 700;
+        line-height: 1.35;
+        color: #000;
+        margin: 0 0 18px;
+        white-space: nowrap;
     }
 
-    .titulo span { color: #1769aa; }
+    .titulo span {
+        color: #4a7fd4;
+    }
 
     .descricao {
-        max-width: 750px;
-        font-size: 17px;
-        line-height: 1.7;
-        color: #64748b;
-        margin-bottom: 22px;
-    }
-
-    .informacoes {
-        display: flex;
-        gap: 25px;
-        flex-wrap: wrap;
-        color: #64748b;
-        font-size: 14px;
-        margin-bottom: 32px;
+        max-width: 520px;
+        font-size: 0.9rem;
+        line-height: 1.55;
+        color: #000;
+        margin: 0 0 56px;
     }
 
     .botoes {
         display: flex;
-        gap: 14px;
+        gap: 44px;
         flex-wrap: wrap;
     }
 
-    .botoes form { margin: 0; }
-
-    .botao-principal {
-        border: none;
-        background: #1769aa;
-        color: white;
-        padding: 14px 24px;
-        border-radius: 7px;
-        font-size: 15px;
-        font-weight: 600;
-        cursor: pointer;
-        transition: 0.2s;
+    .botoes form {
+        margin: 0;
     }
 
-    .botao-principal:hover { background: #12578e; }
-
+    .botao-principal,
     .botao-secundario {
-        border: 1px solid #d1d5db;
-        background: white;
-        color: #374151;
-        padding: 14px 24px;
-        border-radius: 7px;
-        font-size: 15px;
-        cursor: pointer;
-    }
-
-    .botao-secundario:hover { background: #f8fafc; }
-
-    a.botao-secundario {
         display: inline-block;
+        min-width: 160px;
+        padding: 10px 22px;
+        border: none;
+        border-radius: 2px;
+        background: #ececec;
+        color: #000;
+        font-family: "Poppins", Arial, Helvetica, sans-serif;
+        font-size: 0.82rem;
+        font-weight: 400;
+        text-align: center;
         text-decoration: none;
+        cursor: pointer;
+        box-shadow: 0 3px 4px rgba(0, 0, 0, 0.25);
+        transition: background 0.2s;
     }
 
+    .botao-principal:hover,
+    .botao-secundario:hover {
+        background: #e0e0e0;
+    }
+
+    /* ===== Abas Metas e QR Code (mantidas) ===== */
     .titulo-pagina {
-        font-family: Georgia, "Times New Roman", serif;
+        font-family: "Poppins", Arial, Helvetica, sans-serif;
         font-size: 42px;
-        color: #202b3c;
+        font-weight: 700;
+        color: #000;
         margin-bottom: 15px;
     }
 
     .subtitulo {
-        color: #64748b;
-        font-size: 17px;
+        color: #000;
+        font-size: 16px;
         margin-bottom: 35px;
     }
 
@@ -119,13 +191,13 @@
     }
 
     .card h3 {
-        color: #174a7e;
+        color: #4a7fd4;
         margin-bottom: 10px;
         font-size: 18px;
     }
 
     .card p {
-        color: #64748b;
+        color: #3d4b63;
         line-height: 1.6;
         font-size: 14px;
     }
@@ -138,23 +210,80 @@
         padding-bottom: 25px;
     }
 
+    @media (max-width: 800px) {
+        .bv-blobs {
+            width: 45vw;
+            height: 70vw;
+            opacity: .45;
+        }
+
+        .bv-blob.b1 {
+            left: 0;
+            top: 12vw;
+            width: 36vw;
+            height: 40vw;
+        }
+
+        .bv-blob.b2 {
+            left: 10vw;
+            top: -8vw;
+            width: 42vw;
+            height: 46vw;
+        }
+
+        .bv-blob.b3 {
+            left: 10vw;
+            top: 22vw;
+            width: 38vw;
+            height: 44vw;
+        }
+
+        .bv-blob.b4 {
+            left: 18vw;
+            top: 36vw;
+            width: 36vw;
+            height: 42vw;
+        }
+    }
+
     @media (max-width: 700px) {
-        .conteudo { padding: 45px 20px; }
-        .titulo { font-size: 32px; }
-        .cards { grid-template-columns: 1fr; }
+        .conteudo {
+            padding: 45px 20px;
+        }
+
+        .titulo {
+            font-size: 2rem;
+        }
+
+        .botoes {
+            gap: 20px;
+        }
+
+        .cards {
+            grid-template-columns: 1fr;
+        }
     }
 </style>
 {% endblock %}
 
 {% block content %}
+
+<!-- círculos decorativos (ficam atrás do cabeçalho e do conteúdo) -->
+<div class="bv-blobs" aria-hidden="true">
+    <span class="bv-blob b1"></span>
+    <span class="bv-blob b2"></span>
+    <span class="bv-blob b3"></span>
+    <span class="bv-blob b4"></span>
+</div>
+
 <main class="conteudo">
 
     <!-- DIAGNÓSTICO -->
     <section class="slide ativo" id="slide-diagnostico">
 
         <h1 class="titulo">
-            Descubra como seu restaurante está em
-            <span>sustentabilidade</span>
+            Descubra como seu restaurante<br>
+            está em <span>sustentabilidade</span>
         </h1>
 
         <p class="descricao">
@@ -164,12 +293,6 @@
             positivo no seu negócio.
         </p>
 
-        <div class="informacoes">
-            <span>Leva cerca de 3 minutos</span>
-            <span>Resultado imediato</span>
-            <span>Gratuito</span>
-        </div>
-
         <div class="botoes">
 
             <form method="post" action="{% url 'guardiao:iniciar' %}">
@@ -177,35 +300,27 @@
 
                 <button type="submit" class="botao-principal">
                     {% if ultimo %}
-                        Refazer diagnóstico
+                    Refazer diagnóstico
                     {% else %}
-                        Começar diagnóstico
+                    Começar diagnóstico
                     {% endif %}
                 </button>
             </form>
 
             {% if ultimo %}
-                <a class="botao-secundario" href="{% url 'guardiao:ultimo_resultado' %}">
-                    Ver último resultado
-                </a>
+            <a class="botao-secundario" href="{% url 'guardiao:ultimo_resultado' %}">
+                Ver último resultado
+            </a>
             {% endif %}
 
-            <button
-                class="botao-secundario"
-                type="button"
-                onclick="document.getElementById('comoFunciona').toggleAttribute('hidden')"
-            >
-                Como funciona?
+            <button class="botao-secundario" type="button"
+                onclick="document.getElementById('comoFunciona').toggleAttribute('hidden')">
+                Como funciona
             </button>
 
         </div>
 
-        <div
-            id="comoFunciona"
-            class="card"
-            style="margin-top: 28px; max-width: 750px;"
-            hidden
-        >
+        <div id="comoFunciona" class="card" style="margin-top: 28px; max-width: 750px;" hidden>
             <h3>Como funciona</h3>
 
             <p>
@@ -267,28 +382,23 @@
             sustentáveis realizadas pelo restaurante.
         </p>
 
-      
-<div class="card">
+        <div class="card">
 
-    <h3>QR Code do restaurante</h3>
+            <h3>QR Code do restaurante</h3>
 
-    <p>
-        Acesse o Passaporte de Sabores do seu restaurante,
-        gerencie as informações e visualize o QR Code
-        para compartilhar com seus clientes.
-    </p>
+            <p>
+                Acesse o Passaporte de Sabores do seu restaurante,
+                gerencie as informações e visualize o QR Code
+                para compartilhar com seus clientes.
+            </p>
 
-    <br>
+            <br>
 
-    <a
-        href="{% url 'guardiao:editar_passaporte' %}"
-        class="botao-principal"
-        style="display: inline-block; text-decoration: none;"
-    >
-        Acessar Passaporte de Sabores
-    </a>
+            <a href="{% url 'guardiao:editar_passaporte' %}" class="botao-principal">
+                Acessar Passaporte de Sabores
+            </a>
 
-</div>
+        </div>
 
     </section>
 

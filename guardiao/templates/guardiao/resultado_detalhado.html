@@ -3,14 +3,24 @@
 {% block title %}Resultado por pilar · Guardião ESG{% endblock %}
 
 {% block content %}
-<main class="g-pagina">
+
+<!-- Círculos decorativos (estilos em guardiao.css) -->
+<div class="dt-blobs" aria-hidden="true">
+    <span class="dt-blob f1"></span>
+    <span class="dt-blob f2"></span>
+    <span class="dt-blob f3"></span>
+    <span class="dt-blob f4"></span>
+    <span class="dt-blob f5"></span>
+</div>
+
+<main class="g-pagina det-pagina">
 
     <a class="g-voltar" href="{% url 'guardiao:resultado' diagnostico.pk %}">
         {% include "guardiao/partials/icone_voltar.html" %}
         Voltar
     </a>
 
-    <h1 class="g-titulo" style="font-size: 36px;">Resultado por pilar</h1>
+    <h1 class="g-titulo">Resultado por pilar</h1>
     <p class="g-subtitulo">Veja onde você está indo bem e onde há oportunidades de melhoria.</p>
 
     <div class="det-lista">
@@ -21,7 +31,7 @@
                     <div class="res-pilar-corpo">
                         <div class="res-pilar-topo">
                             <span class="res-pilar-nome">{{ pilar.nome }}</span>
-                            <span class="res-pilar-nota cor-{{ pilar.classe }}">{{ pilar.nota }}<small>/100</small></span>
+                            <span class="res-pilar-nota">{{ pilar.nota }}<small>/100</small></span>
                         </div>
                         <div class="g-barra"><span class="fundo-{{ pilar.classe }}" style="width: {{ pilar.largura }}%"></span></div>
                     </div>
@@ -50,7 +60,7 @@
         {% endfor %}
     </div>
 
-    <div class="g-acoes">
+    <div class="g-acoes det-acoes">
         <a class="g-botao" href="{% url 'guardiao:plano' diagnostico.pk %}">Ver plano de ação</a>
     </div>
 
