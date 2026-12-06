@@ -2322,3 +2322,187 @@ body.guardiao:has(.det-pagina) .g-navbar {
     .det-pagina { padding: 28px 18px 30px; }
     .det-pagina .det-resposta-valor { width: auto; }
 }
+
+/* PÁGINA PLANO DE AÇÃO — novo design (Figma) */
+
+
+/* ---------- Fundo e cabeçalho (só nesta página) ---------- */
+body.guardiao:has(.plano-pagina) {
+    background: #fff;
+}
+
+body.guardiao:has(.plano-pagina) .g-navbar {
+    background: transparent;
+    border-bottom: none;
+}
+
+/* ---------- Círculos do canto superior direito ---------- */
+.pl-blobs {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 23.2vw;
+    height: 33.5vw;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.pl-blob {
+    position: absolute;
+    border-radius: 50%;
+}
+
+.pl-blobs .h1 { left: 5.96vw; top: -4vw;   width: 18vw;   height: 20vw;   background: rgba(205, 230, 170, 0.60); }
+.pl-blobs .h2 { left: 0;      top: 6.2vw;  width: 22.9vw; height: 18.6vw; background: rgba(110, 140, 210, 0.50); }
+.pl-blobs .h3 { left: 1.8vw;  top: 14.1vw; width: 21.4vw; height: 19.5vw; background: rgba(160, 235, 205, 0.70); }
+.pl-blobs .h4 { left: 8.3vw;  top: 7.9vw;  width: 17vw;   height: 23.2vw; background: rgba(100, 200, 140, 0.55); }
+
+/* ---------- Estrutura da página ---------- */
+.plano-pagina {
+    position: relative;
+    z-index: 1;
+    max-width: none;
+    padding: 36px 6% 40px;
+}
+
+.plano-pagina .g-voltar {
+    color: #000;
+    font-size: 13px;
+    margin-bottom: 14px;
+}
+
+.plano-pagina .g-voltar:hover { color: #4a7fd4; }
+
+.plano-pagina .g-titulo {
+    font-family: "Poppins", Arial, Helvetica, sans-serif;
+    font-size: clamp(1.8rem, 2.6vw, 2.6rem);
+    font-weight: 700;
+    color: #000;
+}
+
+.plano-pagina .g-subtitulo {
+    color: #000;
+    font-size: 14px;
+    margin: 6px 0 10px;
+}
+
+.plano-pagina .plano-progresso {
+    margin: 0 0 26px;
+    color: #000;
+    font-size: 12px;
+}
+
+.plano-pagina .plano-grade {
+    width: min(100%, 900px);
+    gap: 28px 44px;
+}
+
+/* ---------- Cartões das missões ---------- */
+.plano-pagina .g-cartao {
+    background: rgba(236, 236, 236, 0.92);
+    border: none;
+    border-radius: 8px;
+    box-shadow: 0 2px 3px rgba(0, 0, 0, 0.2);
+}
+
+.plano-pagina .missao {
+    padding: 14px 18px 18px;
+    border-radius: 8px;
+}
+
+.plano-pagina .missao.concluida {
+    background: rgba(226, 244, 232, 0.95);
+}
+
+/* etiqueta do pilar: texto colorido, sem fundo */
+.plano-pagina .g-pilula {
+    padding-left: 0;
+    background: transparent;
+    font-size: 13px;
+    font-weight: 400;
+}
+
+.plano-pagina .g-pilula.ambiental { color: #46944B; }
+.plano-pagina .g-pilula.ambiental .g-pilula-letra { background: #46944B; }
+.plano-pagina .g-pilula.social,
+.plano-pagina .g-pilula.governanca { color: #4a7fd4; }
+.plano-pagina .g-pilula.social .g-pilula-letra,
+.plano-pagina .g-pilula.governanca .g-pilula-letra { background: #4a7fd4; }
+
+.plano-pagina .missao-titulo {
+    font-family: "Poppins", Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: #000;
+    margin: 12px 0 3px;
+}
+
+.plano-pagina .missao-resumo {
+    font-size: 11px;
+    color: #000;
+    margin: 0 0 16px;
+}
+
+.plano-pagina .missao-meta {
+    gap: 28px;
+    margin: 0 0 14px;
+    font-size: 11px;
+    color: #000;
+}
+
+/* ---------- Botões do cartão ---------- */
+.plano-pagina .missao-acoes { gap: 10px; }
+
+.plano-pagina .missao-acoes .g-botao {
+    height: 34px;
+    border: none;
+    border-radius: 4px;
+    background: #4a7fd4;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 400;
+}
+
+.plano-pagina .missao-acoes .g-botao:hover { background: #3b6dbd; }
+
+.plano-pagina .g-icone-botao {
+    width: 36px;
+    height: 34px;
+    border-radius: 4px;
+    border: 1px solid #bdbdbd;
+    background: #e0e0e0;
+    color: #000;
+}
+
+.plano-pagina .g-icone-botao:hover {
+    background: #d3d3d3;
+    color: #000;
+}
+
+/* ---------- "Refazer diagnóstico" ---------- */
+.plano-pagina .plano-acoes { margin-top: 30px; }
+
+.plano-pagina .plano-acoes .g-botao.contorno {
+    height: 34px;
+    padding: 0 28px;
+    border: 1px solid #000;
+    border-radius: 8px;
+    background: #fff;
+    color: #000;
+    font-size: 12px;
+    font-weight: 400;
+}
+
+.plano-pagina .plano-acoes .g-botao.contorno:hover { background: #f1f1f1; }
+
+/* ---------- Estado vazio (sem missões) ---------- */
+.plano-pagina .plano-vazio .g-titulo { font-size: 24px; }
+
+/* ---------- Telas menores ---------- */
+@media (max-width: 860px) {
+    .pl-blobs { opacity: .35; }
+}
+
+@media (max-width: 700px) {
+    .plano-pagina { padding: 28px 18px 30px; }
+}

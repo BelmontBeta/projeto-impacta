@@ -3,14 +3,23 @@
 {% block title %}Plano de ação · Guardião ESG{% endblock %}
 
 {% block content %}
-<main class="g-pagina">
+
+<!-- Círculos decorativos (estilos em guardiao.css) -->
+<div class="pl-blobs" aria-hidden="true">
+    <span class="pl-blob h1"></span>
+    <span class="pl-blob h2"></span>
+    <span class="pl-blob h3"></span>
+    <span class="pl-blob h4"></span>
+</div>
+
+<main class="g-pagina plano-pagina">
 
     <a class="g-voltar" href="{% url 'guardiao:resultado' diagnostico.pk %}">
         {% include "guardiao/partials/icone_voltar.html" %}
         Voltar
     </a>
 
-    <h1 class="g-titulo" style="font-size: 36px;">Plano de ação</h1>
+    <h1 class="g-titulo">Plano de ação</h1>
     <p class="g-subtitulo">Ações simples selecionadas com base no seu diagnóstico.</p>
 
     {% if missoes %}
@@ -69,13 +78,13 @@
         </div>
     {% else %}
         <div class="g-cartao plano-vazio">
-            <h2 class="g-titulo" style="font-size: 24px;">Parabéns!</h2>
+            <h2 class="g-titulo">Parabéns!</h2>
             <p>Suas respostas mostram boas práticas em todas as áreas.</p>
             <p>Continue acompanhando e refaça o diagnóstico daqui a 3 meses.</p>
         </div>
     {% endif %}
 
-    <div class="g-acoes">
+    <div class="g-acoes plano-acoes">
         <form method="post" action="{% url 'guardiao:iniciar' %}">
             {% csrf_token %}
             <button type="submit" class="g-botao contorno">Refazer diagnóstico</button>
