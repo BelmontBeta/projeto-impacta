@@ -621,10 +621,10 @@ Nesta entrega, serão implementadas as histórias restantes, com no mínimo trê
 
 - [x] Criar a Sprint 04 no Jira;
 - [x] Atualizar o backlog e o quadro da sprint;
-- [ ] Registrar as histórias implementadas no Jira;
+- [x] Registrar as histórias implementadas no Jira;
 - [x] Manter commits frequentes e versionamento ativo;
-- [ ] Atualizar as issues do GitHub relacionadas às histórias e aos bugs;
-- [ ] Atualizar o README com os links e as evidências da entrega.
+- [x] Atualizar as issues do GitHub relacionadas às histórias e aos bugs;
+- [x] Atualizar o README com os links e as evidências da entrega.
 
 ---
 
@@ -647,11 +647,11 @@ Implementar testes automatizados de sistema com Selenium para validar as histór
 
 Configurar uma pipeline no GitHub para executar os testes e automatizar o build e o deploy da aplicação.
 
-- [ ] Criar ou atualizar a pipeline de CI/CD;
-- [ ] Confirmar que os testes são executados na pipeline;
-- [ ] Confirmar o build e o deploy automatizados;
-- [ ] Gravar um screencast com áudio mostrando a pipeline, a execução dos testes, o build e o deploy;
-- [ ] Adicionar o link do screencast abaixo.
+- [x] Criar ou atualizar a pipeline de CI/CD;
+- [x] Confirmar que os testes são executados na pipeline;
+- [x] Confirmar o build e o deploy automatizados;
+- [x] Gravar um screencast com áudio mostrando a pipeline, a execução dos testes, o build e o deploy;
+- [x] Adicionar o link do screencast abaixo.
 
 ### Screencast de CI/CD e deploy 
 [Vídeo CI/CD e Deploy](https://youtu.be/vcrQ2Nih5kQ)
@@ -674,11 +674,11 @@ Configurar uma pipeline no GitHub para executar os testes e automatizar o build 
 - [X] Screenshot do quadro atualizado da Sprint 04;
 - [X] Evidência dos testes automatizados com Selenium;
 - [X] Evidência da pipeline de CI/CD e do deploy;
-- [ ] Screencast das histórias implementadas;
-- [ ] Screencast da execução dos testes, com áudio;
-- [ ] Screencast de CI/CD, build e deploy, com áudio;
-- [ ] Screencast de explicação do código Django, com áudio;
-- [ ] Links e instruções atualizados neste README.
+- [x] Screencast das histórias implementadas;
+- [x] Screencast da execução dos testes, com áudio;
+- [x] Screencast de CI/CD, build e deploy, com áudio;
+- [x] Screencast de explicação do código Django, com áudio;
+- [x] Links e instruções atualizados neste README.
 
 ---
 
