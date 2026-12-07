@@ -4,60 +4,91 @@
 
 {% block extra_head %}
 <style>
+    /* ===== Círculos do Passaporte de Sabores ===== */
     body.guardiao {
+        --passaporte-largura: min(38vw, 60vh);
         position: relative;
         min-height: 100vh;
+        min-height: 100dvh;
+        margin: 0;
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
     }
 
     .rs-blobs {
         position: absolute;
         right: 0;
         bottom: 0;
-        width: 340px;
-        height: 210px;
+        width: var(--passaporte-largura);
+        height: auto;
+        aspect-ratio: 1.64;
         overflow: hidden;
         pointer-events: none;
         z-index: 2;
     }
 
-    .rs-blobs .e1 {
-        left: 0;
-        top: 65px;
-        width: 220px;
-        height: 190px;
-        background: #B8DD8A88;
+    .rs-blob {
+        position: absolute;
+        border-radius: 50%;
     }
 
-    .rs-blobs .e2 {
-        left: 70px;
-        top: 45px;
-        width: 220px;
-        height: 190px;
+    .rs-blobs .e1 {
+        left: 0;
+        top: 25%;
+        width: 65%;
+        height: 105%;
         background: #B8DD8A69;
     }
 
+    .rs-blobs .e2 {
+        left: 37%;
+        top: 39%;
+        width: 74%;
+        height: 107%;
+        background: #B8DD8A88;
+    }
+
     .rs-blobs .e3 {
-        left: 85px;
+        left: 25%;
         top: 0;
-        width: 230px;
-        height: 200px;
+        width: 68%;
+        height: 95%;
         background: #5EAE6380;
     }
 
     .rs-blobs .e4 {
-        left: 230px;
-        top: 20px;
-        width: 200px;
-        height: 200px;
+        left: 68%;
+        top: 10%;
+        width: 64%;
+        height: 95%;
         background: #7096CE91;
     }
+
+    /* ===== Conteúdo do Passaporte ===== */
     .passaporte-container {
         position: relative;
-        z-index: 1;
-        max-width: 90%;
-        margin: 25px auto;
-        padding: 0 20px;
+        flex: 1;
+        width: 76%;
+        max-width: none;
+        box-sizing: border-box;
+        margin: 25px 0 0 7.5%;
+        padding: 0 0 clamp(70px, 8vw, 120px);
         font-family: 'Outfit', sans-serif;
+    }
+
+    .passaporte-voltar {
+        display: inline-block;
+        position: relative;
+        z-index: 3;
+        color: #000000;
+        text-decoration: none;
+        font-size: 14px;
+        margin-bottom: 12px;
+    }
+
+    .passaporte-voltar:hover {
+        text-decoration: underline;
     }
 
     .passaporte-titulo {
@@ -76,12 +107,29 @@
         border-radius: 3px;
         margin-bottom: 30px;
         box-shadow: none;
+        overflow-wrap: anywhere;
     }
 
     .passaporte-card h2 {
         color: #000000;
         margin-top: 0;
         margin-bottom: 12px;
+    }
+
+    .passaporte-card h3 {
+        color: #000000;
+    }
+
+    .passaporte-card h2,
+    .passaporte-card h3,
+    .passaporte-card p,
+    .passaporte-campo,
+    .passaporte-botao,
+    .passaporte-qrcode,
+    .passaporte-mensagem,
+    .passaporte-ingrediente summary {
+        position: relative;
+        z-index: 3;
     }
 
     .passaporte-campo {
@@ -121,14 +169,7 @@
         resize: vertical;
     }
 
-    @media (max-width: 600px) {
-        .passaporte-campo input,
-        .passaporte-campo textarea,
-        .passaporte-campo select {
-            width: 100%;
-        }
-    }
-
+    /* ===== Botões ===== */
     .passaporte-botao {
         display: inline-block;
         background: #245c3d;
@@ -140,9 +181,13 @@
         font-weight: 600;
         cursor: pointer;
         text-decoration: none;
+        max-width: 100%;
+        box-sizing: border-box;
+        overflow-wrap: anywhere;
     }
+
     .passaporte-botao-salvar {
-    transform: translateY(-15px);
+        transform: translateY(-15px);
     }
 
     .passaporte-botao:hover {
@@ -157,6 +202,7 @@
         background: #802424;
     }
 
+    /* ===== Mensagens ===== */
     .passaporte-mensagem {
         padding: 14px;
         border-radius: 8px;
@@ -173,6 +219,7 @@
         color: #a12622;
     }
 
+    /* ===== Ingredientes ===== */
     .passaporte-ingrediente {
         border-bottom: 1px solid #ddd;
         padding: 20px 0;
@@ -193,6 +240,7 @@
         margin-bottom: 15px;
     }
 
+    /* ===== QR Code ===== */
     .passaporte-qrcode {
         margin-top: 25px;
     }
@@ -200,18 +248,61 @@
     .passaporte-qrcode img {
         display: block;
         margin-top: 15px;
-        max-width: 200px;
+        max-width: min(200px, 100%);
         height: auto;
+    }
+
+    /* ===== Responsividade ===== */
+    @media (max-width: 800px) {
+        body.guardiao {
+            --passaporte-largura: min(45vw, 34vh);
+        }
+
+        .rs-blobs {
+            opacity: .45;
+            z-index: 0;
+        }
+
+        .passaporte-container {
+            z-index: 1;
+            width: calc(100% - 40px);
+            max-width: none;
+            margin: 25px auto 0;
+            padding: 0 0 calc(var(--passaporte-largura) / 1.64 + 20px);
+        }
+
+        .passaporte-titulo {
+            font-size: clamp(1.6rem, 6vw, 2rem);
+        }
+
+        .passaporte-campo input,
+        .passaporte-campo textarea,
+        .passaporte-campo select {
+            width: 100%;
+        }
     }
 
     @media (max-width: 600px) {
         .passaporte-container {
-            margin: 20px auto;
-            padding: 0 15px;
+            width: calc(100% - 30px);
+            margin: 20px auto 0;
         }
 
         .passaporte-card {
             padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .passaporte-card h2 {
+            font-size: 1.15rem;
+        }
+
+        .passaporte-botao {
+            padding: 12px 20px;
+        }
+
+        .passaporte-botao-salvar {
+            transform: none;
         }
     }
 </style>
@@ -219,6 +310,7 @@
 
 {% block content %}
 
+<!-- Círculos decorativos do Passaporte de Sabores -->
 <div class="rs-blobs" aria-hidden="true">
     <div class="rs-blob e1"></div>
     <div class="rs-blob e2"></div>
@@ -227,6 +319,11 @@
 </div>
 
 <main class="passaporte-container">
+
+    <a href="{% url 'guardiao:boas_vindas' %}#qrcode"
+       class="passaporte-voltar">
+        ← Voltar
+    </a>
 
     <h1 class="passaporte-titulo">
         Passaporte de Sabores
