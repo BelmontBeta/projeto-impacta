@@ -4,6 +4,53 @@
 
 {% block extra_head %}
 <style>
+    body.guardiao {
+        position: relative;
+        min-height: 100vh;
+    }
+
+    .rs-blobs {
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        width: 340px;
+        height: 210px;
+        overflow: hidden;
+        pointer-events: none;
+        z-index: 2;
+    }
+
+    .rs-blobs .e1 {
+        left: 0;
+        top: 65px;
+        width: 220px;
+        height: 190px;
+        background: #B8DD8A88;
+    }
+
+    .rs-blobs .e2 {
+        left: 70px;
+        top: 45px;
+        width: 220px;
+        height: 190px;
+        background: #B8DD8A69;
+    }
+
+    .rs-blobs .e3 {
+        left: 85px;
+        top: 0;
+        width: 230px;
+        height: 200px;
+        background: #5EAE6380;
+    }
+
+    .rs-blobs .e4 {
+        left: 230px;
+        top: 20px;
+        width: 200px;
+        height: 200px;
+        background: #7096CE91;
+    }
     .passaporte-container {
         position: relative;
         z-index: 1;
@@ -171,6 +218,14 @@
 {% endblock %}
 
 {% block content %}
+
+<div class="rs-blobs" aria-hidden="true">
+    <div class="rs-blob e1"></div>
+    <div class="rs-blob e2"></div>
+    <div class="rs-blob e3"></div>
+    <div class="rs-blob e4"></div>
+</div>
+
 <main class="passaporte-container">
 
     <h1 class="passaporte-titulo">
