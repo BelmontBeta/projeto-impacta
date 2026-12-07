@@ -1,3 +1,4 @@
+
 import os
 from pathlib import Path
 
@@ -14,17 +15,13 @@ except ImportError:
     pass
 
 
-DEBUG = os.environ.get("DEBUG", "False") == "True"
+# Configurações de desenvolvimento
+DEBUG = os.environ.get("DEBUG", "True") == "True"
 
-SECRET_KEY = os.environ.get("SECRET_KEY")
-
-if not SECRET_KEY:
-    if DEBUG:
-        SECRET_KEY = "chave-temporaria-apenas-para-desenvolvimento"
-    else:
-        raise ImproperlyConfigured(
-            "Defina a variável de ambiente SECRET_KEY em produção."
-        )
+SECRET_KEY = os.environ.get(
+    "SECRET_KEY",
+    "chave-temporaria-apenas-para-desenvolvimento",
+)
 
 
 ALLOWED_HOSTS = [

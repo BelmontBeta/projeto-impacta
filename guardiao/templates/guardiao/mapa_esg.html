@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
 
     <style>
-        /* Link "Editar minha conta" no menu da conta (mesmo padrão do "Sair da conta") */
+        /* Ajuste pontual do menu de conta já existente no layout principal. */
         .g-conta-menu a.g-conta-editar,
         .g-conta-menu a.g-conta-editar:link,
         .g-conta-menu a.g-conta-editar:visited {
@@ -41,103 +41,436 @@
             outline-offset: 2px;
         }
 
+        /* Página */
         .mapa-esg {
-            --azul: #497ECC;
-            --verde: #46944B;
-            --preto: #000000;
-            --branco: #FFFFFF;
-            --cinza-texto: #374151;
-            --cinza-suave: #6b7280;
-            --fonte-titulo: "Poppins", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
-            --fonte-texto: "Open Sans", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
-            font-family: var(--fonte-texto); font-size: 16px; color: var(--preto); background: var(--branco);
-            line-height: 1.6; min-height: calc(100vh - 64px);
-            -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+            --azul: #269fe8;
+            --verde: #46944b;
+            --preto: #111318;
+            --cinza-texto: #30343a;
+            --cinza-campo: #f0f1f2;
+            position: relative;
+            isolation: isolate;
+            min-height: calc(100vh - 64px);
+            overflow: hidden;
+            background: #fff;
+            color: var(--preto);
+            font-family: "Open Sans", "Segoe UI", Arial, sans-serif;
+            font-size: 12px;
+            line-height: 1.35;
+            -webkit-font-smoothing: antialiased;
             text-rendering: optimizeLegibility;
         }
-        .mapa-esg button, .mapa-esg input, .mapa-esg select { font-family: var(--fonte-texto); }
-        .mapa-esg *, .mapa-esg *::before, .mapa-esg *::after { box-sizing: border-box; }
 
-        /* conteúdo */
-        .mapa-esg .mapa-conteudo { max-width: 1240px; margin: 0 auto; padding: 36px 40px 40px; }
-        .mapa-esg h1 { font-family: var(--fonte-titulo); font-weight: 600; font-size: 36px; line-height: 1.2; letter-spacing: -0.015em; margin: 0 0 12px; }
-        .mapa-esg .apoio { font-size: 17px; line-height: 1.6; color: var(--cinza-texto); max-width: 64ch; margin: 0 0 24px; }
-
-        .mapa-esg .busca { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
-        .mapa-esg input[type="text"], .mapa-esg select {
-            height: 40px;
-            font-family: var(--fonte-texto); font-size: 14px; font-weight: 400; padding: 0 18px;
-            border: 1.5px solid var(--preto); border-radius: 999px; background: var(--branco);
-            color: var(--preto);
+        .mapa-esg *,
+        .mapa-esg *::before,
+        .mapa-esg *::after {
+            box-sizing: border-box;
         }
-        .mapa-esg #campo-busca { width: 280px; }
-        .mapa-esg #campo-insumo { width: 330px; }
-        .mapa-esg input[type="text"]::placeholder { color: var(--cinza-suave); opacity: 1; }
-        .mapa-esg input:focus, .mapa-esg select:focus, .mapa-esg button:focus-visible { outline: 3px solid rgba(73,126,204,.45); border-color: var(--azul); }
+
+        .mapa-esg button,
+        .mapa-esg input,
         .mapa-esg select {
-            appearance: none; -webkit-appearance: none; cursor: pointer; padding-right: 34px; width: 104px; font-weight: 600;
-            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1.5l5 5 5-5' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>");
-            background-repeat: no-repeat; background-position: right 13px center;
+            font-family: "Open Sans", "Segoe UI", Arial, sans-serif;
         }
-        .mapa-esg .busca button {
-            height: 40px; font-family: var(--fonte-titulo); font-weight: 600; font-size: 14px; letter-spacing: 0.01em;
-            padding: 0 26px; border-radius: 999px; cursor: pointer;
-            border: 1.5px solid var(--preto);
-        }
-        .mapa-esg #botao-buscar { background: var(--verde); border-color: var(--verde); color: var(--preto); }
-        .mapa-esg #botao-buscar:hover { background: var(--preto); border-color: var(--preto); color: var(--branco); }
-        .mapa-esg #botao-filtros { background: var(--branco); color: var(--preto); display: inline-flex; align-items: center; gap: 8px; padding: 0 18px; }
-        .mapa-esg #botao-filtros:hover { border-color: var(--azul); color: var(--azul); }
-        .mapa-esg #botao-filtros svg { width: 11px; height: 8px; transition: transform .2s; }
-        .mapa-esg #botao-filtros[aria-expanded="true"] { background: #EEF3FB; border-color: var(--azul); }
-        .mapa-esg #botao-filtros[aria-expanded="true"] svg { transform: rotate(180deg); }
 
-        /* painel de filtros que desce e empurra o mapa */
-        .mapa-esg #painel-filtros {
-            display: grid; grid-template-rows: 0fr;
-            transition: grid-template-rows .25s ease;
+        /* Formas verdes e azuis no canto superior direito da referência. */
+        .mapa-esg::before,
+        .mapa-esg::after {
+            content: "";
+            position: absolute;
+            z-index: -1;
+            pointer-events: none;
+            border-radius: 50%;
         }
-        .mapa-esg #painel-filtros.aberto { grid-template-rows: 1fr; }
-        .mapa-esg #painel-filtros > div { overflow: hidden; }
-        .mapa-esg .filtros { display: flex; flex-wrap: wrap; gap: 10px; font-size: 14px; font-weight: 500; line-height: 1.3; padding: 16px 0 2px; }
-        .mapa-esg .filtros label {
-            display: inline-flex; align-items: center; gap: 7px; cursor: pointer;
-            padding: 7px 14px 7px 10px; border: 1.5px solid var(--preto); border-radius: 999px;
-            background: var(--branco);
+
+        .mapa-esg::before {
+            width: 205px;
+            height: 205px;
+            top: -127px;
+            right: -63px;
+            background: rgba(93, 153, 211, .34);
+            box-shadow:
+                -27px 38px 0 rgba(83, 164, 111, .34),
+                24px 87px 0 rgba(172, 211, 111, .25);
         }
-        .mapa-esg .filtros label:has(input:checked) { background: #EEF3FB; border-color: var(--azul); }
-        .mapa-esg input[type="checkbox"] {
-            appearance: none; -webkit-appearance: none; margin: 0; flex: none; cursor: pointer;
-            width: 18px; height: 18px; border: 1.5px solid var(--preto); border-radius: 6px; background: var(--branco);
+
+        .mapa-esg::after {
+            width: 142px;
+            height: 142px;
+            top: 8px;
+            right: -89px;
+            background: rgba(159, 207, 117, .18);
         }
-        .mapa-esg input[type="checkbox"]:checked {
-            background: var(--azul) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M3.5 8.5l3 3 6-7' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/></svg>") center / 12px no-repeat;
+
+        .mapa-esg .mapa-conteudo {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: none;
+            margin: 0 auto;
+            padding: 7px 19px 20px;
+        }
+
+        .mapa-esg h1 {
+            margin: 0 0 3px;
+            color: #080a0d;
+            font-family: "Poppins", "Segoe UI", Arial, sans-serif;
+            font-size: 20px;
+            font-weight: 700;
+            line-height: 1.3;
+            letter-spacing: -.45px;
+        }
+
+        .mapa-esg .apoio {
+            max-width: 460px;
+            margin: 0 0 15px;
+            color: #000;
+            font-size: 9px;
+            line-height: 1.4;
+        }
+
+        /* Campos pequenos, cinza-claros e arredondados. */
+        .mapa-esg .busca {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 52px 54px 55px;
+            align-items: center;
+            gap: 10px;
+            width: 72%;
+            max-width: 984px;
+            margin: 0 0 5px;
+        }
+
+        .mapa-esg input[type="text"],
+        .mapa-esg select {
+            width: 100%;
+            height: 18px;
+            min-width: 0;
+            padding: 0 12px;
+            border: 1px solid transparent;
+            border-radius: 999px;
+            outline: none;
+            background-color: var(--cinza-campo);
+            color: #000;
+            font-size: 9px;
+            font-weight: 400;
+            box-shadow: none;
+            transition: border-color .15s ease, background-color .15s ease;
+        }
+
+        .mapa-esg input[type="text"]::placeholder {
+            color: #33383d;
+            opacity: 1;
+        }
+
+        .mapa-esg #campo-busca,
+        .mapa-esg #campo-insumo {
+            width: 100%;
+            min-width: 0;
+        }
+
+        .mapa-esg select {
+            width: 100%;
+            min-width: 0;
+            padding: 0 5px;
+            appearance: none;
+            -webkit-appearance: none;
+            text-align: center;
+            cursor: pointer;
+            background-image: none;
+        }
+
+        .mapa-esg input[type="text"]:focus,
+        .mapa-esg select:focus {
             border-color: var(--azul);
+            background-color: #fff;
+            box-shadow: 0 0 0 2px rgba(38, 159, 232, .13);
         }
-        .mapa-esg input[type="checkbox"]:focus-visible { outline: 3px solid rgba(73,126,204,.45); outline-offset: 1px; }
-        .mapa-esg .ponto { display: inline-block; width: 11px; height: 11px; border-radius: 50%; }
-        .mapa-esg .ponto.parceiro { border: 2px solid var(--preto); width: 13px; height: 13px; }
 
-        .mapa-esg #contador { font-size: 15px; font-weight: 600; line-height: 1.5; margin: 18px 0 6px; }
-        .mapa-esg #aviso-limite { font-size: 14px; line-height: 1.5; color: var(--cinza-texto); margin-bottom: 8px; }
-        .mapa-esg #aviso-limite:empty { display: none; }
-        .mapa-esg #mapa { height: 560px; width: 100%; border: 1.5px solid var(--preto); border-radius: 18px; overflow: hidden; }
+        .mapa-esg .busca button {
+            display: inline-flex;
+            width: 100%;
+            height: 18px;
+            min-height: 18px;
+            align-items: center;
+            justify-content: center;
+            padding: 0 12px;
+            border: 1px solid transparent;
+            border-radius: 999px;
+            cursor: pointer;
+            font-family: "Open Sans", "Segoe UI", Arial, sans-serif;
+            font-size: 9px;
+            font-weight: 600;
+            line-height: 1;
+            transition: background-color .15s ease, box-shadow .15s ease;
+        }
+
+        .mapa-esg #botao-buscar {
+            min-width: 0;
+            background: var(--verde);
+            color: #000;
+        }
+
+        .mapa-esg #botao-buscar:hover {
+            background: #347d3b;
+        }
+
+        .mapa-esg #botao-filtros {
+            min-width: 0;
+            background: var(--cinza-campo);
+            color: #33383d;
+        }
+
+        .mapa-esg #botao-filtros:hover,
+        .mapa-esg #botao-filtros[aria-expanded="true"] {
+            background: #e3e8ed;
+        }
+
+        .mapa-esg #botao-filtros svg {
+            display: none;
+        }
+
+        .mapa-esg button:focus-visible {
+            outline: 2px solid rgba(38, 159, 232, .55);
+            outline-offset: 2px;
+        }
+
+        /* O painel continua recolhível e mantém os filtros originais. */
+        .mapa-esg #painel-filtros {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows .22s ease;
+        }
+
+        .mapa-esg #painel-filtros.aberto {
+            grid-template-rows: 1fr;
+        }
+
+        .mapa-esg #painel-filtros > div {
+            min-height: 0;
+            overflow: hidden;
+        }
+
+        .mapa-esg .filtros {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 0 2px;
+            color: #34383d;
+            font-size: 9px;
+            line-height: 1.3;
+        }
+
+        .mapa-esg .filtros label {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 8px;
+            border: 1px solid #e6e8eb;
+            border-radius: 999px;
+            background: #f7f7f7;
+            cursor: pointer;
+        }
+
+        .mapa-esg .filtros label:has(input:checked) {
+            border-color: #d6e2ed;
+            background: #f0f5f9;
+        }
+
+        .mapa-esg input[type="checkbox"] {
+            appearance: none;
+            -webkit-appearance: none;
+            display: inline-grid;
+            width: 11px;
+            height: 11px;
+            flex: 0 0 11px;
+            place-content: center;
+            margin: 0;
+            border: 1px solid #aeb5bd;
+            border-radius: 3px;
+            background: #fff;
+            cursor: pointer;
+        }
+
+        .mapa-esg input[type="checkbox"]:checked {
+            border-color: #497ecc;
+            background: #497ecc;
+        }
+
+        .mapa-esg input[type="checkbox"]:checked::after {
+            content: "";
+            width: 5px;
+            height: 3px;
+            transform: rotate(-45deg) translateY(-1px);
+            border-bottom: 1.5px solid #fff;
+            border-left: 1.5px solid #fff;
+        }
+
+        .mapa-esg input[type="checkbox"]:focus-visible {
+            outline: 2px solid rgba(38, 159, 232, .4);
+            outline-offset: 1px;
+        }
+
+        .mapa-esg .ponto {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            flex: 0 0 8px;
+            border-radius: 50%;
+        }
+
+        .mapa-esg .ponto.parceiro {
+            width: 10px;
+            height: 10px;
+            flex-basis: 10px;
+            border: 1.5px solid #222;
+        }
+
+        .mapa-esg #contador {
+            margin: 5px 0 5px;
+            color: #000;
+            font-size: 9px;
+            font-weight: 400;
+            line-height: 1.3;
+        }
+
+        .mapa-esg #aviso-limite {
+            margin: 0 0 5px;
+            color: #805b22;
+            font-size: 8px;
+            line-height: 1.35;
+        }
+
+        .mapa-esg #aviso-limite:empty {
+            display: none;
+        }
+
+        /* Mapa com borda azul, raio pequeno e proporção da imagem enviada. */
+        .mapa-esg #mapa {
+            width: 92%;
+            height: auto;
+            aspect-ratio: 2.18 / 1;
+            min-height: 0;
+            margin-left: -11px;
+            overflow: hidden;
+            border: 2px solid var(--azul);
+            border-radius: 7px;
+            background: #e8eef2;
+        }
 
         .mapa-esg .leaflet-container,
-        .mapa-esg .leaflet-container a.leaflet-popup-close-button { font-family: var(--fonte-texto); }
-        .mapa-esg .leaflet-popup-content { font-family: var(--fonte-texto); font-size: 14px; line-height: 1.55; margin: 14px 18px; color: #111827; }
-        .mapa-esg .leaflet-popup-content strong { font-family: var(--fonte-titulo); font-weight: 600; font-size: 15px; line-height: 1.35; }
-        .mapa-esg .leaflet-popup-content em { font-style: normal; font-weight: 600; font-size: 12.5px; letter-spacing: 0.02em; color: var(--cinza-suave); }
-        .mapa-esg .leaflet-popup-content b { font-weight: 700; }
-        .mapa-esg .leaflet-popup-content hr { border: 0; border-top: 1px solid #e5e7eb; margin: 8px 0; }
-        .mapa-esg .leaflet-popup-content a { color: var(--azul); font-weight: 600; }
-        @media (max-width: 800px) {
-            .mapa-esg .mapa-conteudo { padding: 24px 16px 32px; }
-            .mapa-esg h1 { font-size: 26px; }
-            .mapa-esg .apoio { font-size: 16px; }
-            .mapa-esg input[type="text"], .mapa-esg select { font-size: 16px; }
-            .mapa-esg #campo-busca, .mapa-esg #campo-insumo { width: 100%; }
-            .mapa-esg #mapa { height: 60vh; }
+        .mapa-esg .leaflet-container a.leaflet-popup-close-button {
+            font-family: "Open Sans", "Segoe UI", Arial, sans-serif;
+        }
+
+        .mapa-esg .leaflet-popup-content {
+            margin: 11px 14px;
+            color: #20252b;
+            font-size: 11px;
+            line-height: 1.5;
+        }
+
+        .mapa-esg .leaflet-popup-content strong {
+            color: #17212b;
+            font-family: "Poppins", "Segoe UI", Arial, sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .mapa-esg .leaflet-popup-content em {
+            color: #66717e;
+            font-size: 10px;
+            font-style: normal;
+            font-weight: 600;
+        }
+
+        .mapa-esg .leaflet-popup-content b {
+            font-weight: 700;
+        }
+
+        .mapa-esg .leaflet-popup-content hr {
+            margin: 7px 0;
+            border: 0;
+            border-top: 1px solid #e5e9ee;
+        }
+
+        .mapa-esg .leaflet-popup-content a {
+            color: #2865a7;
+            font-weight: 600;
+        }
+
+        @media (min-width: 900px) {
+            .mapa-esg .mapa-conteudo {
+                padding-top: 10px;
+            }
+
+            .mapa-esg h1 {
+                font-size: clamp(20px, 2vw, 25px);
+            }
+
+            .mapa-esg #mapa {
+                height: auto;
+                aspect-ratio: 2.18 / 1;
+            }
+        }
+
+        @media (max-width: 560px) {
+            .mapa-esg .mapa-conteudo {
+                padding: 15px 13px 20px;
+            }
+
+            .mapa-esg h1 {
+                max-width: 440px;
+                font-size: 19px;
+            }
+
+            .mapa-esg .apoio {
+                max-width: 340px;
+                margin-bottom: 13px;
+                font-size: 9px;
+            }
+
+            .mapa-esg .busca {
+                display: grid;
+                grid-template-columns: minmax(0, 1fr) 72px 72px;
+                gap: 7px;
+                width: 100%;
+                max-width: none;
+            }
+
+            .mapa-esg #campo-busca,
+            .mapa-esg #campo-insumo {
+                width: 100%;
+                grid-column: 1 / -1;
+            }
+
+            .mapa-esg select {
+                width: 100%;
+                flex-basis: auto;
+            }
+
+            .mapa-esg .busca button {
+                width: 100%;
+            }
+
+            .mapa-esg #mapa {
+                width: calc(100% + 10px);
+                height: 58vh;
+                min-height: 280px;
+                margin-left: -5px;
+            }
+
+            .mapa-esg .filtros {
+                gap: 5px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .mapa-esg *,
+            .mapa-esg *::before,
+            .mapa-esg *::after {
+                transition-duration: .01ms !important;
+            }
         }
     </style>
 {% endblock %}
@@ -149,11 +482,12 @@
         <p class="apoio">Pesquise uma cidade, bairro ou endereço e consulte a distância exata até o seu restaurante.</p>
 
         <div class="busca">
-            <input type="text" id="campo-busca" placeholder="Local (Ex: Boa Viagem, Recife)" aria-label="Local">
-            <input type="text" id="campo-insumo" placeholder="Filtrar insumo (Ex: ovos, peixes, hortaliças)" aria-label="Insumo">
+            <input type="text" id="campo-busca" placeholder="Local" aria-label="Local">
+            <input type="text" id="campo-insumo" placeholder="Filtrar insumo" aria-label="Insumo">
             <select id="campo-raio" aria-label="Raio de busca">
+                <option value="5000" selected>Distância</option>
                 <option value="2000">2 KM</option>
-                <option value="5000" selected>5 KM</option>
+                <option value="5000">5 KM</option>
                 <option value="10000">10 KM</option>
                 <option value="20000">20 KM</option>
             </select>
