@@ -5,8 +5,10 @@
 {% block extra_head %}
 <style>
     .passaporte-container {
-        max-width: 1100px;
-        margin: 40px auto;
+        position: relative;
+        z-index: 1;
+        max-width: 90%;
+        margin: 25px auto;
         padding: 0 20px;
         font-family: 'Outfit', sans-serif;
     }
@@ -22,16 +24,17 @@
     }
 
     .passaporte-card {
-        background: #fff;
-        padding: 30px;
-        border-radius: 15px;
-        margin-bottom: 25px;
-        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        background: #eeeeee;
+        padding: 18px 25px;
+        border-radius: 3px;
+        margin-bottom: 30px;
+        box-shadow: none;
     }
 
     .passaporte-card h2 {
         color: #000000;
-        margin-bottom: 20px;
+        margin-top: 0;
+        margin-bottom: 12px;
     }
 
     .passaporte-campo {
@@ -49,15 +52,34 @@
     .passaporte-campo select {
         width: 100%;
         padding: 12px;
-        border: 1px solid #ccc;
-        border-radius: 8px;
+        background: #c4c4c4;
+        color: #000000;
+        border: 1px solid #c4c4c4;
+        border-radius: 5px;
         font: inherit;
         box-sizing: border-box;
+    }
+
+    .passaporte-campo input,
+    .passaporte-campo textarea {
+        width: 70%;
+    }
+
+    .passaporte-campo select {
+        width: 95%;
     }
 
     .passaporte-campo textarea {
         min-height: 110px;
         resize: vertical;
+    }
+
+    @media (max-width: 600px) {
+        .passaporte-campo input,
+        .passaporte-campo textarea,
+        .passaporte-campo select {
+            width: 100%;
+        }
     }
 
     .passaporte-botao {
