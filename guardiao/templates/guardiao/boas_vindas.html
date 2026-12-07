@@ -4,7 +4,93 @@
 
 {% block extra_head %}
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
 <style>
+    /* ===== Círculos do QR Code ===== */
+    body.guardiao:has(#slide-qrcode.ativo) {
+        --qr-largura: min(23.5vw, 39vh);
+        position: relative;
+        min-height: 100vh;
+        min-height: 100dvh;
+        margin: 0;
+        box-sizing: border-box;
+        background: #fff;
+        display: flex;
+        flex-direction: column;
+    }
+
+    body:has(#slide-qrcode.ativo) .conteudo {
+        flex: 1;
+        padding-bottom: max(30px, calc(var(--qr-largura) * 1.15));
+    }
+
+    body:has(#slide-qrcode.ativo) .rodape {
+        display: none;
+    }
+
+    .qr-blobs {
+        display: none;
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        width: var(--qr-largura);
+        aspect-ratio: 23.5 / 27;
+        overflow: hidden;
+        z-index: 0;
+        pointer-events: none;
+    }
+
+    body:has(#slide-qrcode.ativo) .qr-blobs {
+        display: block;
+    }
+
+    .qr-blob {
+        position: absolute;
+        border-radius: 50%;
+    }
+
+    .qr-blob.e1 {
+        left: 0;
+        top: 54%;
+        width: 111%;
+        height: 85%;
+        background: #B8DD8A88;
+    }
+
+    .qr-blob.e2 {
+        left: 36%;
+        top: 19%;
+        width: 98%;
+        height: 89%;
+        background: #B8DD8A69;
+    }
+
+    .qr-blob.e3 {
+        left: 53%;
+        top: 41%;
+        width: 94%;
+        height: 89%;
+        background: #5EAE6380;
+    }
+
+    .qr-blob.e4 {
+        left: 53%;
+        top: 0;
+        width: 102%;
+        height: 81%;
+        background: #7096CE91;
+    }
+
+    @media (max-width: 800px) {
+        body.guardiao:has(#slide-qrcode.ativo) {
+            --qr-largura: min(45vw, 34vh);
+        }
+
+        .qr-blobs {
+            opacity: .45;
+        }
+    }
+
     /* ===== Fundo e cabeçalho (só nesta página) ===== */
     body.guardiao {
         background: #fff;
@@ -161,7 +247,7 @@
         background: #e0e0e0;
     }
 
-    /* ===== Abas Metas e QR Code (mantidas) ===== */
+    /* ===== Abas Metas e QR Code ===== */
     .titulo-pagina {
         font-family: "Poppins", Arial, Helvetica, sans-serif;
         font-size: 42px;
@@ -208,6 +294,22 @@
         font-size: 13px;
         margin-top: 80px;
         padding-bottom: 25px;
+    }
+
+       #slide-qrcode .card h3 {
+        color: #000000;
+    }
+
+    /* ===== Botão do Passaporte de Sabores ===== */
+    #slide-qrcode .botao-principal {
+        background: #497ECC;
+        color: #ffffff;
+        border-radius: 4px;
+        box-shadow: none;
+    }
+
+    #slide-qrcode .botao-principal:hover {
+        background: #3568B5;
     }
 
     @media (max-width: 800px) {
@@ -263,6 +365,19 @@
             grid-template-columns: 1fr;
         }
     }
+
+    @media (max-width: 700px) {
+        #slide-qrcode .titulo-pagina {
+            font-size: clamp(1.8rem, 7vw, 2.625rem);
+        }
+
+        #slide-qrcode .botao-principal {
+            max-width: 100%;
+            min-width: 0;
+            box-sizing: border-box;
+            overflow-wrap: anywhere;
+        }
+    }
 </style>
 {% endblock %}
 
@@ -274,6 +389,14 @@
     <span class="bv-blob b2"></span>
     <span class="bv-blob b3"></span>
     <span class="bv-blob b4"></span>
+</div>
+
+<!-- círculos decorativos do QR Code -->
+<div class="qr-blobs" aria-hidden="true">
+    <span class="qr-blob e1"></span>
+    <span class="qr-blob e2"></span>
+    <span class="qr-blob e3"></span>
+    <span class="qr-blob e4"></span>
 </div>
 
 <main class="conteudo">
@@ -434,6 +557,7 @@
         abrirAba(indice);
     })();
 </script>
+
 <script>
     function atualizarAbaAtiva(numero) {
         const abas = document.querySelectorAll(".g-menu a");
