@@ -23,7 +23,7 @@
     <header class="site-header">
         <div class="container header-content">
             <a class="logo" href="{% url 'home' %}" aria-label="Página inicial">
-                <img src="{% static 'imagens/logo.jpg' %}" alt="Logo do projeto">
+                <img src="{% static 'imagens/logo-impacta.png' %}" alt="Impacta">
             </a>
 
             <button class="nav-toggle" type="button" aria-controls="main-nav" aria-expanded="false">
@@ -77,14 +77,20 @@
     </main>
 
     <footer class="site-footer">
-        <div class="container">
-            <p>
-                Projeto acadêmico sobre ESG no ramo alimentício.
-            </p>
+        <div class="container footer-conteudo">
+            <a class="footer-logo" href="{% url 'home' %}" aria-label="Página inicial">
+                <img src="{% static 'imagens/logo-impacta-slogan-rodape.png' %}" alt="Impacta - Gestão ESG inteligente para PMEs">
+            </a>
 
-            <p>
-                &copy; 2026 - Projeto Impacta
-            </p>
+            <div class="footer-textos">
+                <p>
+                    Projeto acadêmico sobre ESG no ramo alimentício.
+                </p>
+
+                <p class="footer-copy">
+                    &copy; 2026 - Projeto Impacta
+                </p>
+            </div>
         </div>
     </footer>
 

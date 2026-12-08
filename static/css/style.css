@@ -97,7 +97,7 @@ main {
 .logo img {
     display: block;
     width: auto;
-    height: 100px;
+    height: 60px;
     max-width: 200px;
     object-fit: contain;
 }
@@ -253,17 +253,8 @@ main {
     min-height: 90px;
 }
 
-.pagina-home .logo {
-    width: 76px;
-    height: 52px;
-    overflow: hidden;
-}
-
 .pagina-home .logo img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transform: scale(1.35);
+    height: 56px;
 }
 
 .pagina-home .main-nav a {
@@ -1447,15 +1438,59 @@ main {
 
 /* Rodapé */
 
+/* Símbolo da logo nas cores originais; o texto da logo
+   (impacta + slogan) vai em branco para aparecer sobre o azul */
 .site-footer {
-    padding: 22px 0;
-    background: var(--azul-escuro);
+    padding: 36px 0;
+    background: #254a7a;
     color: var(--branco);
-    text-align: center;
 }
 
 .site-footer p {
     margin: 5px 0;
+}
+
+/* Logo branca à esquerda, textos à direita */
+.footer-conteudo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+}
+
+.footer-logo {
+    flex-shrink: 0;
+}
+
+.footer-logo img {
+    display: block;
+    width: 190px;
+    height: auto;
+}
+
+.footer-textos {
+    text-align: right;
+    font-size: 0.95rem;
+}
+
+.footer-copy {
+    color: #d3deef;
+    font-size: 0.85rem;
+}
+
+@media (max-width: 700px) {
+    .footer-conteudo {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .footer-textos {
+        text-align: center;
+    }
+
+    .footer-logo img {
+        width: 170px;
+    }
 }
 
 /* Tablet */

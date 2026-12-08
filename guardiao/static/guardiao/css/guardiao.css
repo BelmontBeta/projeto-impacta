@@ -77,10 +77,11 @@ body.guardiao summary:focus-visible {
 }
 
 .g-logo img {
-    width: 150px;
-    height: 100px;
+    display: block;
+    width: auto;
+    height: 52px;
+    margin: 14px 0;
     object-fit: contain;
-    border-radius: 5px;
 }
 
 .g-menu {
@@ -1183,8 +1184,9 @@ a.quiz-item:hover .quiz-item-texto { color: var(--g-azul); }
 
     .g-logo img {
         width: auto;
-        height: 40px;
-        max-width: 120px;
+        height: 36px;
+        max-width: 160px;
+        margin: 0;
 }
 
     .g-conta {
