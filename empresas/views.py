@@ -93,23 +93,47 @@ def api_parceiros(request):
     return JsonResponse({"parceiros": dados})
 
 
-def _obter_overpass_base_url():
-    """Prioriza OVERPASS_BASE_URL do .env local e usa o ambiente como fallback."""
+# Ultimo recurso quando nenhuma URL configurada funciona (instancias publicas,
+# sem chave; sao tentadas em ordem porque costumam ficar instaveis).
+OVERPASS_URLS_PUBLICAS = [
+    "https://overpass.kumi.systems/api",
+    "https://overpass.private.coffee/api",
+    "https://overpass-api.de/api",
+]
+
+
+def _ler_configuracao(nome):
+    """Le uma variavel do .env local (prioridade) e, se faltar, do ambiente."""
     try:
-        configuracoes_locais = dotenv_values(
-            Path(settings.BASE_DIR) / ".env"
-        )
+        local = dotenv_values(Path(settings.BASE_DIR) / ".env")
     except (OSError, UnicodeError):
-        configuracoes_locais = {}
+        local = {}
 
-    url_local = str(
-        configuracoes_locais.get("OVERPASS_BASE_URL") or ""
-    ).strip()
+    valor = str(local.get(nome) or "").strip()
+    return valor or os.environ.get(nome, "").strip()
 
-    if url_local:
-        return url_local.rstrip("/")
 
-    return os.environ.get("OVERPASS_BASE_URL", "").strip().rstrip("/")
+def _overpass_urls():
+    """URLs-base do Overpass na ordem em que serao tentadas:
+
+    1. OVERPASS_BASE_URL do .env local (testes locais);
+    2. OVERPASS_BASE_URL do ambiente (no Render e a versao online);
+    3. OVERPASS_FALLBACK_URL, se definida;
+    4. instancias publicas do Overpass.
+    """
+    candidatas = [
+        _ler_configuracao("OVERPASS_BASE_URL"),
+        os.environ.get("OVERPASS_BASE_URL", "").strip(),
+        _ler_configuracao("OVERPASS_FALLBACK_URL"),
+        *OVERPASS_URLS_PUBLICAS,
+    ]
+
+    urls = []
+    for url in candidatas:
+        url = url.rstrip("/")
+        if url and url not in urls:
+            urls.append(url)
+    return urls
 
 
 LOJAS_FORNECEDORES = {
@@ -280,51 +304,32 @@ def _geocodificar(q):
         raise erro_original
 
 
-def _overpass(consulta):
-    overpass_base_url = _obter_overpass_base_url()
+def _chave_rate_limit(url):
+    return f"{CHAVE_RATE_LIMIT}:{hashlib.sha256(url.encode('utf-8')).hexdigest()[:12]}"
 
-    if not overpass_base_url:
-        raise OverpassConfiguracaoError(
-            "Configure OVERPASS_BASE_URL nas variáveis de ambiente."
-        )
 
-    if cache.get(CHAVE_RATE_LIMIT):
+def _overpass_em(overpass_base_url, consulta):
+    """Faz a consulta em UMA URL-base (a chave, se houver, ja vem nela)."""
+    chave_limite = _chave_rate_limit(overpass_base_url)
+
+    if cache.get(chave_limite):
         raise OverpassRateLimitError(60)
 
-    # A URL-base configurada deve conter a chave.
-    # Acrescentamos /interpreter para realizar a consulta.
     url = f"{overpass_base_url}/interpreter"
-
-    corpo = urllib.parse.urlencode(
-        {"data": consulta}
-    ).encode("utf-8")
+    corpo = urllib.parse.urlencode({"data": consulta}).encode("utf-8")
 
     try:
-        logger.info("Consultando o serviço Overpass.ch")
-
-        dados = _consultar(
-            url,
-            corpo,
-            timeout=TIMEOUT_OVERPASS,
-        )
+        dados = _consultar(url, corpo, timeout=TIMEOUT_OVERPASS)
 
     except urllib.error.HTTPError as erro:
         if erro.code == 429:
             try:
-                retry_after = int(
-                    erro.headers.get("Retry-After", "60")
-                )
+                retry_after = int(erro.headers.get("Retry-After", "60"))
             except (TypeError, ValueError):
                 retry_after = 60
 
             retry_after = max(1, retry_after)
-
-            cache.set(
-                CHAVE_RATE_LIMIT,
-                True,
-                timeout=retry_after,
-            )
-
+            cache.set(chave_limite, True, timeout=retry_after)
             raise OverpassRateLimitError(retry_after) from erro
 
         if erro.code == 401:
@@ -333,10 +338,6 @@ def _overpass(consulta):
                 "Confira a variável de ambiente OVERPASS_BASE_URL."
             ) from erro
 
-        logger.warning(
-            "Overpass.ch respondeu com HTTP %s",
-            erro.code,
-        )
         raise
 
     remark = str(dados.get("remark", "")).lower()
@@ -345,6 +346,33 @@ def _overpass(consulta):
         raise TimeoutError(dados["remark"])
 
     return dados
+
+
+def _overpass(consulta):
+    """Tenta cada URL de _overpass_urls() ate uma responder."""
+    ultimo_erro = None
+    limites = []
+
+    for url in _overpass_urls():
+        try:
+            logger.info("Consultando o Overpass em %s", urllib.parse.urlsplit(url).netloc)
+            return _overpass_em(url, consulta)
+
+        except OverpassRateLimitError as erro:
+            limites.append(erro)
+            ultimo_erro = erro
+        except Exception as erro:
+            logger.warning(
+                "Overpass indisponivel em %s (%s); tentando a proxima URL",
+                urllib.parse.urlsplit(url).netloc,
+                type(erro).__name__,
+            )
+            ultimo_erro = erro
+
+    # Todas falharam: se todas estavam limitadas, avisa o tempo de espera
+    if limites and ultimo_erro in limites:
+        raise OverpassRateLimitError(min(e.retry_after for e in limites))
+    raise ultimo_erro
 
 
 def _classificar(tags):
@@ -401,17 +429,6 @@ def api_locais(request):
         return JsonResponse(
             {"erro": "Informe um local."},
             status=400,
-        )
-
-    if not _obter_overpass_base_url():
-        return JsonResponse(
-            {
-                "erro": (
-                    "Configure OVERPASS_BASE_URL "
-                    "nas variáveis de ambiente."
-                )
-            },
-            status=503,
         )
 
     try:

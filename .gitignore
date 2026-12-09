@@ -42,3 +42,11 @@ Thumbs.db
 htmlcov/
 .pytest_cache/
 .mypy_cache/
+# Gravacoes dos testes E2E (videos e a pasta deles) e config local do editor
+videos_e2e/
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.webm
+.claude/

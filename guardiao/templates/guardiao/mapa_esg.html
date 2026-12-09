@@ -50,8 +50,11 @@
             --cinza-campo: #f0f1f2;
             position: relative;
             isolation: isolate;
-            min-height: calc(100vh - 64px);
+            min-height: calc(100vh - 81px);
+            display: flex;
+            flex-direction: column;
             overflow: hidden;
+            overflow: clip; /* nao rola ao focar campos */
             background: #fff;
             color: var(--preto);
             font-family: "Open Sans", "Segoe UI", Arial, sans-serif;
@@ -84,21 +87,21 @@
         }
 
         .mapa-esg::before {
-            width: 205px;
-            height: 205px;
-            top: -127px;
-            right: -63px;
+            width: 310px;
+            height: 310px;
+            top: -190px;
+            right: -95px;
             background: rgba(93, 153, 211, .34);
             box-shadow:
-                -27px 38px 0 rgba(83, 164, 111, .34),
-                24px 87px 0 rgba(172, 211, 111, .25);
+                -40px 57px 0 rgba(83, 164, 111, .34),
+                36px 130px 0 rgba(172, 211, 111, .25);
         }
 
         .mapa-esg::after {
-            width: 142px;
-            height: 142px;
-            top: 8px;
-            right: -89px;
+            width: 215px;
+            height: 215px;
+            top: 12px;
+            right: -135px;
             background: rgba(159, 207, 117, .18);
         }
 
@@ -107,51 +110,54 @@
             z-index: 1;
             width: 100%;
             max-width: none;
-            margin: 0 auto;
-            padding: 7px 19px 20px;
+            margin: 0;
+            padding: 7px 28px 28px;
+            flex: 1 1 auto;
+            display: flex;
+            flex-direction: column;
         }
 
         .mapa-esg h1 {
             margin: 0 0 3px;
             color: #080a0d;
             font-family: "Poppins", "Segoe UI", Arial, sans-serif;
-            font-size: 20px;
+            font-size: 30px;
             font-weight: 700;
             line-height: 1.3;
             letter-spacing: -.45px;
         }
 
         .mapa-esg .apoio {
-            max-width: 460px;
-            margin: 0 0 15px;
+            max-width: 760px;
+            margin: 0 0 12px;
             color: #000;
-            font-size: 9px;
+            font-size: 16px;
             line-height: 1.4;
         }
 
         /* Campos pequenos, cinza-claros e arredondados. */
         .mapa-esg .busca {
             display: grid;
-            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 52px 54px 55px;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 96px 104px 104px;
             align-items: center;
             gap: 10px;
-            width: 72%;
-            max-width: 984px;
+            width: 100%;
+            max-width: 900px;
             margin: 0 0 5px;
         }
 
         .mapa-esg input[type="text"],
         .mapa-esg select {
             width: 100%;
-            height: 18px;
+            height: 40px;
             min-width: 0;
-            padding: 0 12px;
+            padding: 0 18px;
             border: 1px solid transparent;
             border-radius: 999px;
             outline: none;
             background-color: var(--cinza-campo);
             color: #000;
-            font-size: 9px;
+            font-size: 16px;
             font-weight: 400;
             box-shadow: none;
             transition: border-color .15s ease, background-color .15s ease;
@@ -189,8 +195,8 @@
         .mapa-esg .busca button {
             display: inline-flex;
             width: 100%;
-            height: 18px;
-            min-height: 18px;
+            height: 40px;
+            min-height: 40px;
             align-items: center;
             justify-content: center;
             padding: 0 12px;
@@ -198,7 +204,7 @@
             border-radius: 999px;
             cursor: pointer;
             font-family: "Open Sans", "Segoe UI", Arial, sans-serif;
-            font-size: 9px;
+            font-size: 16px;
             font-weight: 600;
             line-height: 1;
             transition: background-color .15s ease, box-shadow .15s ease;
@@ -254,18 +260,19 @@
             display: flex;
             flex-wrap: wrap;
             align-items: center;
-            gap: 6px;
-            padding: 7px 0 2px;
+            gap: 8px;
+            max-width: 900px;
+            padding: 8px 0 2px;
             color: #34383d;
-            font-size: 9px;
+            font-size: 15px;
             line-height: 1.3;
         }
 
         .mapa-esg .filtros label {
             display: inline-flex;
             align-items: center;
-            gap: 5px;
-            padding: 4px 8px;
+            gap: 8px;
+            padding: 8px 14px;
             border: 1px solid #e6e8eb;
             border-radius: 999px;
             background: #f7f7f7;
@@ -281,9 +288,9 @@
             appearance: none;
             -webkit-appearance: none;
             display: inline-grid;
-            width: 11px;
-            height: 11px;
-            flex: 0 0 11px;
+            width: 17px;
+            height: 17px;
+            flex: 0 0 17px;
             place-content: center;
             margin: 0;
             border: 1px solid #aeb5bd;
@@ -299,8 +306,8 @@
 
         .mapa-esg input[type="checkbox"]:checked::after {
             content: "";
-            width: 5px;
-            height: 3px;
+            width: 8px;
+            height: 4px;
             transform: rotate(-45deg) translateY(-1px);
             border-bottom: 1.5px solid #fff;
             border-left: 1.5px solid #fff;
@@ -313,23 +320,24 @@
 
         .mapa-esg .ponto {
             display: inline-block;
-            width: 8px;
-            height: 8px;
-            flex: 0 0 8px;
+            width: 12px;
+            height: 12px;
+            flex: 0 0 12px;
             border-radius: 50%;
         }
 
         .mapa-esg .ponto.parceiro {
-            width: 10px;
-            height: 10px;
-            flex-basis: 10px;
+            width: 14px;
+            height: 14px;
+            flex-basis: 14px;
             border: 1.5px solid #222;
         }
 
         .mapa-esg #contador {
-            margin: 5px 0 5px;
+            max-width: 900px;
+            margin: 6px 0 8px;
             color: #000;
-            font-size: 9px;
+            font-size: 16px;
             font-weight: 400;
             line-height: 1.3;
         }
@@ -337,7 +345,7 @@
         .mapa-esg #aviso-limite {
             margin: 0 0 5px;
             color: #805b22;
-            font-size: 8px;
+            font-size: 14px;
             line-height: 1.35;
         }
 
@@ -347,11 +355,11 @@
 
         /* Mapa com borda azul, raio pequeno e proporção da imagem enviada. */
         .mapa-esg #mapa {
-            width: 92%;
+            width: calc(100% - 220px);
+            flex: 1 1 auto;  /* cresce ate encostar embaixo na tela */
             height: auto;
-            aspect-ratio: 2.18 / 1;
-            min-height: 0;
-            margin-left: -11px;
+            min-height: clamp(400px, 62vh, 620px);
+            margin: 0;
             overflow: hidden;
             border: 2px solid var(--azul);
             border-radius: 7px;
@@ -366,20 +374,20 @@
         .mapa-esg .leaflet-popup-content {
             margin: 11px 14px;
             color: #20252b;
-            font-size: 11px;
+            font-size: 15px;
             line-height: 1.5;
         }
 
         .mapa-esg .leaflet-popup-content strong {
             color: #17212b;
             font-family: "Poppins", "Segoe UI", Arial, sans-serif;
-            font-size: 13px;
+            font-size: 17px;
             font-weight: 600;
         }
 
         .mapa-esg .leaflet-popup-content em {
             color: #66717e;
-            font-size: 10px;
+            font-size: 14px;
             font-style: normal;
             font-weight: 600;
         }
@@ -405,12 +413,11 @@
             }
 
             .mapa-esg h1 {
-                font-size: clamp(20px, 2vw, 25px);
+                font-size: clamp(28px, 2.4vw, 36px);
             }
 
             .mapa-esg #mapa {
-                height: auto;
-                aspect-ratio: 2.18 / 1;
+                min-height: clamp(420px, 64vh, 640px);
             }
         }
 
@@ -421,13 +428,13 @@
 
             .mapa-esg h1 {
                 max-width: 440px;
-                font-size: 19px;
+                font-size: 26px;
             }
 
             .mapa-esg .apoio {
                 max-width: 340px;
                 margin-bottom: 13px;
-                font-size: 9px;
+                font-size: 15px;
             }
 
             .mapa-esg .busca {
@@ -506,7 +513,7 @@
                     <label><input type="checkbox" id="chk-banco" checked> Bancos de alimentos</label>
                     <label><input type="checkbox" id="chk-social" checked> Instituições sociais</label>
                     <label><input type="checkbox" id="chk-comunitario" checked> Centros comunitários</label>
-                    <label><input type="checkbox" id="chk-igreja"> Igrejas e locais de culto</label>
+                    <label><input type="checkbox" id="chk-igreja" checked> Igrejas e locais de culto</label>
                     <label><input type="checkbox" id="chk-parceiro" checked> Parceiros verificados:
                         <span class="ponto parceiro" style="background:#46944B"></span> produtor
                         <span class="ponto parceiro" style="background:#497ECC"></span> entidade</label>

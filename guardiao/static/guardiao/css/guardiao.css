@@ -2508,3 +2508,43 @@ body.guardiao:has(.plano-pagina) .g-navbar {
 @media (max-width: 700px) {
     .plano-pagina { padding: 28px 18px 30px; }
 }
+
+/* Bolas decorativas do painel (canto inferior direito, atras do conteudo) */
+.p-bolas {
+    --p-bolas-tam: clamp(260px, 30vw, 460px);
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    width: var(--p-bolas-tam);
+    height: var(--p-bolas-tam);
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.p-bola {
+    position: absolute;
+    aspect-ratio: 1;
+    border-radius: 50%;
+}
+
+.p-bola-azul {
+    width: 62%;
+    right: -18%;
+    bottom: 20%;
+    background: rgba(93, 130, 200, 0.55);
+}
+
+.p-bola-verde {
+    width: 60%;
+    right: 18%;
+    bottom: -18%;
+    background: rgba(172, 211, 120, 0.55);
+}
+
+.p-bola-verde2 {
+    width: 56%;
+    right: -16%;
+    bottom: -16%;
+    background: rgba(130, 190, 120, 0.55);
+}
