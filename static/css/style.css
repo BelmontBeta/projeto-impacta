@@ -2357,11 +2357,13 @@ main {
 }
 
 :where(.tela-solucoes) .solucoes-riscos {
+    /* colado na mancha verde: a borda esquerda dela fica a "largura da mancha" da direita */
     position: absolute;
-    top: 8px;
-    right: -190px;
+    top: 70px;
+    right: calc(clamp(0px, calc((100% - 790px) / 2), 280px) + 16px);
     width: 64px;
     height: 70px;
+    pointer-events: none;
 }
 
 :where(.tela-solucoes) .solucoes-chamada {
