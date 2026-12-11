@@ -149,6 +149,7 @@ class VideosE2E(base.SistemaCompletoE2ETest):
         self.browser.implicitly_wait(0)
         if TELA_CHEIA:
             self.browser.maximize_window()  # ocupa toda a area de trabalho
+            self._fixar_chrome_na_frente()
         else:
             self.browser.set_window_rect(0, 0, LARGURA, ALTURA)
         self.browser.execute_cdp_cmd(
@@ -172,7 +173,7 @@ class VideosE2E(base.SistemaCompletoE2ETest):
             if SEM_VIDEO:
                 pass
             elif falta > 0:
-                time.sleep(falta)  # completa os 2 minutos na ultima tela
+                time.sleep(min(falta, 6))  # so uma pausa curta no fim: nada de tela parada
             else:
                 print(f"    AVISO: video ficou {-falta:.0f}s acima de {DURACAO_ALVO}s")
         finally:
@@ -180,6 +181,38 @@ class VideosE2E(base.SistemaCompletoE2ETest):
             self.browser.quit()
 
     # ------------------------------------------------------------ gravacao
+    def _fixar_chrome_na_frente(self):
+        """Deixa a janela do Chrome do teste sempre no topo, para que outros
+        apps (WhatsApp etc.) que ganhem foco nao apareçam na gravacao."""
+        try:
+            import ctypes
+            from ctypes import wintypes
+
+            pid_driver = self.browser.service.process.pid
+            saida = subprocess.run(
+                ["powershell", "-NoProfile", "-Command",
+                 f"(Get-CimInstance Win32_Process -Filter \"ParentProcessId={pid_driver}\").ProcessId"],
+                capture_output=True, text=True, timeout=20,
+            ).stdout.split()
+            pids = {int(x) for x in saida if x.isdigit()}
+            user32 = ctypes.windll.user32
+            achadas = []
+
+            @ctypes.WINFUNCTYPE(wintypes.BOOL, wintypes.HWND, wintypes.LPARAM)
+            def varrer(hwnd, _):
+                pid = wintypes.DWORD()
+                user32.GetWindowThreadProcessId(hwnd, ctypes.byref(pid))
+                if pid.value in pids and user32.IsWindowVisible(hwnd) and user32.GetWindowTextLengthW(hwnd):
+                    achadas.append(hwnd)
+                return True
+
+            user32.EnumWindows(varrer, 0)
+            for hwnd in achadas:
+                user32.SetWindowPos(hwnd, wintypes.HWND(-1), 0, 0, 0, 0, 0x0001 | 0x0002)  # TOPMOST, sem mover/redimensionar
+            print(f"    Chrome fixado no topo ({len(achadas)} janela)")
+        except Exception as erro:  # nunca derruba o teste
+            print(f"    AVISO: nao consegui fixar o Chrome no topo: {erro}")
+
     def _iniciar_gravacao(self):
         self._ffmpeg = None
         self._inicio = time.time()
@@ -375,6 +408,39 @@ class VideosE2E(base.SistemaCompletoE2ETest):
             self.esperar_url(trecho)
             self.assert_texto(texto)
 
+    PALAVRAS_EVITADAS = ("preto", "preta", "negro", "negra", "escrav", "racis", "senzala")
+
+    def _marcador_com_nome_neutro(self, marcadores, posicao=0.5):
+        """Devolve um marcador cujo popup nao tem nome sensivel (ex.: 'dos Homens
+        Pretos'). Testa em segredo: esconde a camada de popups durante a sonda."""
+        self.browser.execute_script(
+            "let st = document.getElementById('__sonda');"
+            "if (!st) { st = document.createElement('style'); st.id='__sonda';"
+            " st.textContent='.leaflet-popup-pane{visibility:hidden !important}';"
+            " document.head.appendChild(st); }"
+        )
+        try:
+            meio = int(len(marcadores) * posicao)
+            ordem = sorted(range(len(marcadores)), key=lambda i: abs(i - meio))
+            for i in ordem[:60]:
+                m = marcadores[i]
+                self.browser.execute_script(
+                    "arguments[0].dispatchEvent(new MouseEvent('click',"
+                    "{bubbles:true,cancelable:true,view:window}));", m)
+                texto = self.browser.execute_script(
+                    "const p=document.querySelector('.leaflet-popup-content');"
+                    "return p ? p.textContent.toLowerCase() : '';")
+                if texto and not any(w in texto for w in self.PALAVRAS_EVITADAS):
+                    self.browser.execute_script(
+                        "const b=document.querySelector('.leaflet-popup-close-button');"
+                        "if (b) b.click();")
+                    return m
+            raise AssertionError("Nenhum marcador com nome neutro encontrado")
+        finally:
+            self.browser.execute_script(
+                "const st=document.getElementById('__sonda'); if (st) st.remove();"
+                "const b=document.querySelector('.leaflet-popup-close-button'); if (b) b.click();")
+
     def etapa_mapa(self):
         """Mapa de fornecedores/doacoes: busca de verdade, resultados e filtros.
         Fica na tela do mapa ate o fim (sem abrir paginas de API)."""
@@ -399,9 +465,29 @@ class VideosE2E(base.SistemaCompletoE2ETest):
         for chk in caixas:
             self.clicar(self.esperar(f"#{chk}", visivel=False), pausa=0.2)
 
-        # Busca real: Recife, 5 km
-        self.digitar(self.esperar("#campo-busca"), "Recife")
-        self.selecionar(self.esperar("#campo-raio"), valor="5000")
+        # Buscas reais, variando distancia e lugar, abrindo um marcador em cada
+        buscas = [
+            ("Recife", "10000", "10 KM", 0.5),
+            ("João Pessoa", "15000", "15 KM", 0.2),
+            ("Olinda", "20000", "20 KM", 0.5),
+            ("Caruaru", "10000", "10 KM", 0.4),
+            ("Recife", "2000", "2 KM", 0.6),
+        ]
+        for local, raio, rotulo, posicao in buscas:
+            self._buscar_no_mapa(local, raio, rotulo)
+            self._abrir_um_marcador(posicao)
+        self.assertTrue(self.existe(".leaflet-container"))
+
+        # Filtro de igrejas: desliga e religa, vendo o mapa mudar
+        for _ in range(2):
+            self.clicar(self.esperar("#chk-igreja", visivel=False), pausa=1.5)
+        self.assertTrue(self.existe(".leaflet-container"))
+
+    def _buscar_no_mapa(self, local, raio, rotulo):
+        self.digitar(self.esperar("#campo-busca"), local)
+        self.selecionar(self.esperar("#campo-raio"), valor=raio, texto=rotulo)
+        self.assertEqual(self.esperar("#campo-raio").get_attribute("value"), raio)
+        self.passo_lento(1.5)  # deixa a distancia escolhida visivel no campo
         self.clicar(self.esperar("#botao-buscar"), pausa=0.5)
 
         def texto_contador(d):
@@ -416,23 +502,19 @@ class VideosE2E(base.SistemaCompletoE2ETest):
         except TimeoutException:
             raise AssertionError("A busca do mapa nunca terminou")
         resultado = texto_contador(self.browser)
-        print(f"      Mapa respondeu: {resultado!r}")
+        print(f"      Mapa respondeu ({local}, {rotulo}): {resultado!r}")
         self.assertIn("ponto(s) de doação", resultado, f"A busca deveria trazer resultados, mas: {resultado!r}")
-        self.assert_texto("ponto(s) de doação")
-        self.passo_lento(2)
+        self.assertIn(local, resultado)
+        self.passo_lento(1.5)
 
+    def _abrir_um_marcador(self, posicao):
+        """Clica em um marcador de nome neutro (sondado em segredo, sem aparecer no video)."""
         marcadores = self.todos(".leaflet-interactive")
         self.assertTrue(marcadores, "Nenhum marcador apareceu no mapa")
-
-        # Abre o popup de um marcador
-        self.clicar(marcadores[len(marcadores) // 2], pausa=1.5)
+        escolhido = self._marcador_com_nome_neutro(marcadores, posicao)
+        self.clicar(escolhido, pausa=1.5)
         self.assertTrue(self.existe(".leaflet-popup"), "O popup do marcador nao abriu")
         self.passo_lento(2)
-
-        # Filtro de igrejas: desliga e religa, vendo o mapa mudar
-        for _ in range(2):
-            self.clicar(self.esperar("#chk-igreja", visivel=False), pausa=1.5)
-        self.assertTrue(self.existe(".leaflet-container"))
 
     # ---------------------------------------------------------------- testes
     # Perguntas do diagnostico: as 3 primeiras em ritmo normal, o resto acelerado

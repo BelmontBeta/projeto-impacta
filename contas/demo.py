@@ -70,6 +70,56 @@ def _criar_diagnostico(usuario, pontos_por_id, dias_atras, concluidas=()):
     ])
 
 
+DIAS_DE_HISTORICO = 30
+
+
+def _criar_registros(usuario, hoje):
+    """Consumo dos 30 dias até ontem.
+
+    O dia de hoje fica sempre livre, para quem estiver testando a demo
+    registrar algo e ver o painel mudar.
+    """
+    rnd = random.Random(42)
+    registros = []
+    for d in range(1, DIAS_DE_HISTORICO + 1):
+        dia = hoje - timedelta(days=d)
+        fim_de_semana = dia.weekday() >= 4
+        fator = 1.25 if fim_de_semana else 1.0
+        melhora = 1 + d * 0.004  # dias mais recentes consomem um pouco menos
+        registros += [
+            Registro(usuario=usuario, tipo="agua", data=dia, quantidade=round(rnd.uniform(780, 1000) * fator * melhora)),
+            Registro(usuario=usuario, tipo="energia", data=dia, quantidade=round(rnd.uniform(62, 82) * fator * melhora, 1)),
+            Registro(usuario=usuario, tipo="desperdicio", data=dia, quantidade=round(rnd.uniform(2.4, 5.2) * fator * melhora, 1), observacao="Sobras do buffet" if fim_de_semana else ""),
+        ]
+        if d % 3 == 0:
+            registros.append(Registro(usuario=usuario, tipo="doacao", data=dia, quantidade=round(rnd.uniform(3, 9), 1), observacao="Doado ao Banco de Alimentos"))
+    Registro.objects.bulk_create(registros)
+
+
+@transaction.atomic
+def atualizar_registros_demo(usuario):
+    """Mantém o histórico da demo andando junto com o calendário.
+
+    Os dados da demo só são criados quando alguém clica em "Ver conta Demo".
+    Quem continua logado e volta outro dia veria o histórico parado no
+    passado. Se o dia virou (sobrou registro mais antigo que 30 dias) ou o
+    histórico sumiu, refaz os 30 dias até ontem. O que alguém registrou hoje
+    fica; o resto da demo (diagnósticos, metas, passaporte) não é tocado.
+    """
+    if usuario.username != DEMO_EMAIL:
+        return False
+    hoje = timezone.localdate()
+    primeiro_dia = hoje - timedelta(days=DIAS_DE_HISTORICO)
+    regs = Registro.objects.filter(usuario=usuario)
+    dia_virou = regs.filter(data__lt=primeiro_dia).exists()
+    sem_historico = not regs.filter(data=primeiro_dia).exists()
+    if not dia_virou and not sem_historico:
+        return False
+    Registro.objects.filter(usuario=usuario, data__lt=hoje).delete()
+    _criar_registros(usuario, hoje)
+    return True
+
+
 def _dados_globais(hoje):
     """Tabelas sem dono: só preenche se estiverem vazias."""
     if not MetaConsumo.objects.exists():
@@ -145,23 +195,7 @@ def preparar_conta_demo():
     Passaporte.objects.filter(proprietario=usuario).delete()
 
     _dados_globais(hoje)
-
-    # Consumo dos últimos 30 dias
-    rnd = random.Random(42)
-    registros = []
-    for d in range(30):
-        dia = hoje - timedelta(days=d)
-        fim_de_semana = dia.weekday() >= 4
-        fator = 1.25 if fim_de_semana else 1.0
-        melhora = 1 + d * 0.004  # dias mais recentes consomem um pouco menos
-        registros += [
-            Registro(usuario=usuario, tipo="agua", data=dia, quantidade=round(rnd.uniform(780, 1000) * fator * melhora)),
-            Registro(usuario=usuario, tipo="energia", data=dia, quantidade=round(rnd.uniform(62, 82) * fator * melhora, 1)),
-            Registro(usuario=usuario, tipo="desperdicio", data=dia, quantidade=round(rnd.uniform(2.4, 5.2) * fator * melhora, 1), observacao="Sobras do buffet" if fim_de_semana else ""),
-        ]
-        if d % 3 == 0:
-            registros.append(Registro(usuario=usuario, tipo="doacao", data=dia, quantidade=round(rnd.uniform(3, 9), 1), observacao="Doado ao Banco de Alimentos"))
-    Registro.objects.bulk_create(registros)
+    _criar_registros(usuario, hoje)
 
     # Sugestões da equipe com apoios
     sugestoes = [

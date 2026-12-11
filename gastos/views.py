@@ -64,6 +64,10 @@ def metas_diarias():
 
 @login_required
 def painel(request):
+    # conta demo: garante que o consumo vai até hoje (import aqui evita import circular)
+    from contas.demo import atualizar_registros_demo
+    atualizar_registros_demo(request.user)
+
     periodo, inicio, fim, dias = intervalo(request.GET.get('periodo', 'hoje'))
     metas = metas_diarias()
 
